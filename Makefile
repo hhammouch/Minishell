@@ -1,0 +1,23 @@
+NAME        = minishell
+FLAGS       = -Wall -Wextra -Werror -lreadline
+SRC         = main.c
+LIBFT       = libft/libft.a
+
+all: $(NAME)
+
+$(NAME): $(LIBFT) $(SRC)
+		cc $(FLAGS) $(SRC) $(LIBFT) -o $(NAME)
+
+$(LIBFT):
+		@make -C libft
+
+clean:
+		@make clean -C libft
+
+fclean: clean
+		@rm -f $(NAME)
+		@make fclean -C libft
+
+re: fclean all
+
+.PHONY: all clean fclean re
