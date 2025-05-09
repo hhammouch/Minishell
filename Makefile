@@ -1,12 +1,13 @@
 NAME        = minishell
-FLAGS       = -Wall -Wextra -Werror -lreadline
-SRC         = main.c
+#FLAGS       = -Wall -Wextra -Werror 
+LR			= -lreadline
+SRC         = main.c echo.c
 LIBFT       = libft/libft.a
 
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(SRC)
-		cc $(FLAGS) $(SRC) $(LIBFT) -o $(NAME)
+		cc $(FLAGS) $(SRC) $(LIBFT) $(LR) -o $(NAME)
 
 $(LIBFT):
 		@make -C libft

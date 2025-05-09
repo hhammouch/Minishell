@@ -17,6 +17,14 @@
 # include <stdlib.h>
 # include "libft/libft.h"
 # include <readline/readline.h>
+#include <readline/history.h>
+# include <signal.h>
 
 
+typedef struct s_dol
+{
+    char *input;
+} t_dol;
+
+int handle_echo(char *input);
 #endif
