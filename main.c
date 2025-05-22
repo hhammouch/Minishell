@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/02 20:33:43 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/22 14:41:47 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ int main(int argc, char **argv)
 	(void)argc;
 	char *input;
 	char *cwd;
-	const char *name = "PATH";
-	const char *env_p = getenv(name);
+	//const char *name = "PATH";
+	//const char *env_p = getenv(name);
 	
 	while(1)
 	{

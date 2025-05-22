@@ -3,13 +3,20 @@
 
 int handle_echo(char *input)
 {
+	int i;
+	int j;
+	int no_newline;
+
+	no_newline = 0;
+	i = 5;
+	j = 0;
+	
 	if (!input || input[0] == '\0')
 		return 1;
 
 	if (ft_strncmp(input, "echo", 4) == 0 && (input[4] == ' ' || input[4] == '\0'))
 	{
-		int i = 5;
-		int no_newline = 0;
+		
 
 		while (input[i] == ' ')
 			i++;
@@ -28,19 +35,26 @@ int handle_echo(char *input)
 		if (input[i] != '\0')
 		{
 			char *ptr = (char *)input + i;
-            while (*ptr)
+            while (ptr[j])
             {
-				if (*ptr == '\\' && *(ptr + 1) == '\\')
+				if (ptr[j] == ' ')
+				{
+					while (ptr[j] == ' ')
+						j++;
+				}
+				if (ptr[j] == '\\' && ptr[j + 1] == '\\')
 				{
 					write(1, "\\", 1);
-					ptr += 2;
+					j += 2;
 				}
-                else if (*ptr == '\\')
-                    ptr++;
+                else if (ptr[j] == '\\')
+                    j++;
 				else
 				{
-					write(1, ptr, 1);
-					ptr++;
+					if (ptr[j - 1] == ' ' && j != 0)
+						write(1, " ", 1);
+					write(1, &ptr[j], 1);
+					j++;
                 }
 			}
 		}

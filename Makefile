@@ -1,5 +1,5 @@
 NAME        = minishell
-#FLAGS       = -Wall -Wextra -Werror 
+FLAGS       = -Wall -Wextra -Werror -g
 LR			= -lreadline
 SRC         = main.c echo.c
 LIBFT       = libft/libft.a
