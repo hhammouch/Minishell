@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   echo.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/22 16:40:42 by hhammouc          #+#    #+#             */
+/*   Updated: 2025/05/22 17:31:27 by hhammouc         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 
 #include "minishell.h"
 
@@ -35,24 +47,17 @@ int handle_echo(char *input)
 		if (input[i] != '\0')
 		{
 			char *ptr = (char *)input + i;
+			j = 0;
             while (ptr[j])
             {
 				if (ptr[j] == ' ')
 				{
+					write(1, " ", 1); 
 					while (ptr[j] == ' ')
 						j++;
 				}
-				if (ptr[j] == '\\' && ptr[j + 1] == '\\')
-				{
-					write(1, "\\", 1);
-					j += 2;
-				}
-                else if (ptr[j] == '\\')
-                    j++;
 				else
 				{
-					if (ptr[j - 1] == ' ' && j != 0)
-						write(1, " ", 1);
 					write(1, &ptr[j], 1);
 					j++;
                 }
@@ -61,7 +66,7 @@ int handle_echo(char *input)
 		if (!no_newline)
 			write(1, "\n", 1);
 
-		return 0;
+		return (0);
 	}
-	return 1;
+	return (1);
 }
