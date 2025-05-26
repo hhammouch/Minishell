@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/02 20:33:24 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 10:18:02 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,12 @@
 # include <signal.h>
 
 
-typedef struct s_dol
+typedef struct s_env
 {
-    char *input;
-} t_dol;
+	char				*value;
+	struct s_env		*next;
+}	                    t_env;
 
 int handle_echo(char *input);
+int	cd_handel(char **input);
 #endif

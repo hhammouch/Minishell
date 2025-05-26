@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/22 16:40:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/22 17:31:27 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/25 18:41:26 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,6 @@ int handle_echo(char *input)
 
 	if (ft_strncmp(input, "echo", 4) == 0 && (input[4] == ' ' || input[4] == '\0'))
 	{
-		
-
-		while (input[i] == ' ')
-			i++;
 		while (input[i] == '-' && input[i + 1] == 'n')
 		{
 			int j = i + 2;

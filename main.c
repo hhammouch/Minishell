@@ -6,33 +6,43 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/22 14:41:47 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 10:22:12 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 
-int main(int argc, char **argv)
+int main(int argc, char **argv, char **env)
 {
 	(void)argv;
 	(void)argc;
 	char *input;
 	char *cwd;
+	char **arr;
 	//const char *name = "PATH";
 	//const char *env_p = getenv(name);
-	
+
+	int i = 0;
+	while(env[i])
+		printf("%s\n",env[i++]);
 	while(1)
 	{
 		input = readline("Minishell>$ ");
-
+		arr = ft_split(input, ' ');
+		
 		if (!input)
             break;
 		if (*input)
 			add_history(input);
-		if (!strcmp(input, "exit"))
+		if (!strcmp(arr[0], "exit"))
+		{
+			printf ("exit\n");
 			return(free(input),0);
-		else if (!ft_strncmp(input, "pwd", 3) && (input[3] == '\0' || input[3] == ' '))
+		}
+		else if (!ft_strncmp(arr[0], "cd", 2) && (arr[0][2] == '\0' || arr[0][2] == ' '))
+			cd_handel(arr);
+		else if (!ft_strncmp(arr[0], "pwd", 3) && (arr[0][3] == '\0' || arr[0][3] == ' '))
 		{
 			cwd = getcwd(NULL, 0);
 			if (cwd)
@@ -44,10 +54,11 @@ int main(int argc, char **argv)
 		else if (ft_strncmp(input, "echo", 4) == 0 && (input[4] == ' ' || input[4] == '\0'))
 			handle_echo(input);
 		else
-			printf("%s: command not found\n", input);
+			printf("%s: command not found\n", arr[0]);
 
 	//free(cwd);
 	free(input);
 	}
 	return (0);
 }
+
