@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/26 11:28:09 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 18:29:08 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,18 +27,24 @@ int main(int argc, char **argv, char **env)
 	
 	while(1)
 	{
+		signal_handle();
 		input = readline("Minishell>$ ");
-		arr = ft_split(input, ' ');
-		
 		if (!input)
-            break;
+			break;
 		if (*input)
 			add_history(input);
-		if (!strcmp(arr[0], "exit"))
+		
+		arr = ft_split(input, ' ');
+
+		if (!arr || !arr[0])
 		{
-			printf ("exit\n");
-			return(free(input),0);
-		}
+			free(input);
+			if (arr)
+				free(arr);
+			continue;
+        }
+		if (!strcmp(arr[0], "exit"))
+			exit_handler(arr);
 		else if (!ft_strncmp(arr[0], "env", 3) && (arr[0][3] == '\0' || arr[0][3] == ' '))
 		{
 			while(env[i])

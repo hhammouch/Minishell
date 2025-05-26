@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 11:17:17 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/26 11:59:24 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 15:43:45 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void execute_command(char **args)
 	pid_t	pid;
 	int		status;
 
+	if (!args)
+		return ;
 	pid = fork();
 	if (pid < 0)
 	{

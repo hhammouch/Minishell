@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/26 11:19:10 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 18:18:12 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,10 @@ typedef struct s_env
 	struct s_env		*next;
 }	                    t_env;
 
-int handle_echo(char *input);
-int	cd_handel(char **input);
-void execute_command(char **args);
+int		handle_echo(char *input);
+int		cd_handel(char **input);
+void	execute_command(char **args);
+void	exit_handler(char **input);
+void	signal_handle(void);
+
 #endif
