@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/26 10:22:12 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 11:28:09 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ int main(int argc, char **argv, char **env)
 	//const char *env_p = getenv(name);
 
 	int i = 0;
-	while(env[i])
-		printf("%s\n",env[i++]);
+	
 	while(1)
 	{
 		input = readline("Minishell>$ ");
@@ -39,6 +38,11 @@ int main(int argc, char **argv, char **env)
 		{
 			printf ("exit\n");
 			return(free(input),0);
+		}
+		else if (!ft_strncmp(arr[0], "env", 3) && (arr[0][3] == '\0' || arr[0][3] == ' '))
+		{
+			while(env[i])
+				printf("%s\n",env[i++]);
 		}
 		else if (!ft_strncmp(arr[0], "cd", 2) && (arr[0][2] == '\0' || arr[0][2] == ' '))
 			cd_handel(arr);
@@ -54,7 +58,7 @@ int main(int argc, char **argv, char **env)
 		else if (ft_strncmp(input, "echo", 4) == 0 && (input[4] == ' ' || input[4] == '\0'))
 			handle_echo(input);
 		else
-			printf("%s: command not found\n", arr[0]);
+			execute_command(arr);
 
 	//free(cwd);
 	free(input);

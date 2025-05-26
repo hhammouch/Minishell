@@ -1,7 +1,7 @@
 NAME        = minishell
 FLAGS       = -Wall -Wextra -Werror -g
 LR			= -lreadline
-SRC         = main.c echo.c cd.c
+SRC         = main.c echo.c cd.c execute_command.c
 LIBFT       = libft/libft.a
 
 all: $(NAME)

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/26 10:18:02 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/05/26 11:19:10 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 
 # include <stdio.h>
 # include <stdlib.h>
+# include <unistd.h>
+# include <sys/types.h>
+# include <sys/wait.h>
 # include "libft/libft.h"
 # include <readline/readline.h>
 #include <readline/history.h>
@@ -29,4 +32,5 @@ typedef struct s_env
 
 int handle_echo(char *input);
 int	cd_handel(char **input);
+void execute_command(char **args);
 #endif
