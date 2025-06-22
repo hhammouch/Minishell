@@ -1,7 +1,8 @@
 NAME        = minishell
 FLAGS       = -Wall -Wextra -Werror -g
 LR			= -lreadline
-SRC         = main.c echo.c cd.c execute_command.c exit.c signals_handle.c
+SRC         = main.c echo.c cd.c execute_command.c exit.c signals_handle.c src/env/shlvl_env.c \
+				src/env/environment.c
 LIBFT       = libft/libft.a
 
 all: $(NAME)

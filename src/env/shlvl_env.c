@@ -1,0 +1,63 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   shlvl_env.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/03 16:50:28 by hhammouc          #+#    #+#             */
+/*   Updated: 2025/06/22 14:13:25 by hhammouc         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../minishell.h"
+
+void	default_env_init(t_env **env)
+{
+	char	*pwd;
+	char	cwd[PATH_MAX];
+
+	if (!env)
+		return ;
+	if (getcwd(cwd, sizeof(cwd)))
+	{
+		pwd = ft_strjoin("PWD=", cwd);
+		if (pwd)
+		{
+			push_env(env, pwd);
+			free(pwd);
+		}
+	}
+	push_env(env, "SHLVL=1");
+	push_env(env, "_=/usr/bin/env");
+}
+
+void	ft_shell_lvl(t_env **env)
+{
+	int		shlvl;
+	char	*new_value;
+	char	*shlvl_str;
+	t_env	*current;
+	
+	shlvl = 0;
+	if (!env || !*env)
+		return (default_env_init(env));
+	current = *env;
+	while (current && !ft_strncmp(current->value, "SHLVL=", 6))
+		current = current->next;
+	if (!current)
+		return (default_env_init(env));
+	shlvl = ft_atoi(current->value + 6) + 1;
+	if (shlvl > 1000)
+		shlvl = 1;
+	if (shlvl < 0)
+		shlvl = 0;
+	shlvl_str = ft_itoa(shlvl);
+	new_value = ft_strjoin("SHLVL=", shlvl_str);
+	free(shlvl_str);
+	if (!new_value)
+		return ;
+	free(current->value);
+	current->value = new_value;
+}
+
