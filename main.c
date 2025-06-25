@@ -6,23 +6,42 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/22 14:18:00 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/06/24 16:01:50 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+int		g_exit;
+
+void	process_input(char *input, t_cmd **cmds, t_env **env)
+{
+	char	**envi;
+	t_fd	fd;
+
+	fds_init(&fd);
+	envi = env_to_str(*env);
+	if (*input)
+		add_history(input);
+	*cmds =  parce(input, env); //pars
+	//free
+	//exec
+	//free
+}
 
 int main(int argc, char **argv, char **envi)
 {
 	char	*input;
 	t_env	*env;
+	t_cmd	*cmds;
 
 	(void)argv;
 	(void)argc;
-	
+	cmds = NULL;
+	//setup signals
 	ft_envinit(&env, envi);
 	ft_shell_lvl(&env);
+	
 	while (1)
 	{
 		input = readline("minishell>$ ");
@@ -31,15 +50,11 @@ int main(int argc, char **argv, char **envi)
 			printf("exit\n");
 			break;
 		}
-		if (!ft_strncmp(input, "env", 3))
-			while(env->next)
-			{
-				printf("%s\n",env->value);
-				env = env->next;
-			}
+		process_input(input, &cmds, &env);
+		//printf("=======> %s\n", get_env_value(env, "HOME"));
 	}
 	
-	return (0);
+	return (g_exit);
 }
 
 

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 13:28:31 by hhammouc          #+#    #+#             */
-/*   Updated: 2024/11/15 10:29:07 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/06/24 14:56:36 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,5 +70,6 @@ int		ft_isdigit(int c);
 int		ft_isascii(int c);
 int		ft_isalpha(int c);
 int		ft_isalnum(int c);
+int		ft_strcmp(const char *s1, const char *s2);
 
 #endif

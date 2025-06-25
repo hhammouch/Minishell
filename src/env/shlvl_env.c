@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/22 14:13:25 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/06/24 15:59:51 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,12 +38,12 @@ void	ft_shell_lvl(t_env **env)
 	char	*new_value;
 	char	*shlvl_str;
 	t_env	*current;
-	
+
 	shlvl = 0;
 	if (!env || !*env)
 		return (default_env_init(env));
 	current = *env;
-	while (current && !ft_strncmp(current->value, "SHLVL=", 6))
+	while (current && ft_strncmp(current->value, "SHLVL=", 6) != 0)
 		current = current->next;
 	if (!current)
 		return (default_env_init(env));
@@ -60,4 +60,3 @@ void	ft_shell_lvl(t_env **env)
 	free(current->value);
 	current->value = new_value;
 }
-

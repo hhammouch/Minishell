@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/22 13:52:32 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/06/24 15:18:11 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,28 @@
 # include <signal.h>
 # include <linux/limits.h>
 
+extern int				g_exit;
+
 typedef struct s_env
 {
 	char				*value;
 	struct s_env		*next;
 }	                    t_env;
+
+
+typedef struct s_cmd
+{
+	char			**args;
+	struct s_cmd	*next;
+}					t_cmd;
+
+typedef struct s_fd
+{
+	int			infd;	
+	int			outfd;	
+	int			pipfd[2];	
+}				t_fd;
+
 
 int		handle_echo(char *input);
 int		cd_handel(char **input);
@@ -39,5 +56,15 @@ int		ft_envinit(t_env **env, char **envi);
 void	push_env(t_env **head, char *value);
 void	ft_shell_lvl(t_env **env);
 void	default_env_init(t_env **env); // env -i PATH=/usr/bin ./minishell
+void	process_input(char *input, t_cmd **mds, t_env **env);
+void	fds_init(t_fd	*fd);
+char	**env_to_str(t_env	*env);
+int		env_size(t_env *env);
+
+t_cmd	*parce(char *input, t_env **env);
+int		ambiguous_redirection(char *input, t_env *env);
+
+char	*get_env_value(t_env *env, const char *key);
+char	*get_var_name(char *var);
 
 #endif
