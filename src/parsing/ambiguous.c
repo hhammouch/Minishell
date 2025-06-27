@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 13:01:08 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 18:22:11 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/06/25 08:01:27 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,9 @@ static	int	is_ambiguous(char	*var_value)
 
 	if (!var_value || !*var_value)
 		return (1);
+	i = 0;
+	in_word = 0;
+	w_counter = 0;
 	while (var_value[i])
 	{
 		if (var_value[i] != ' ' && !in_word)

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 18:23:52 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/06/25 10:03:16 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,5 +55,7 @@ t_cmd	*parce(char *input, t_env **env)
 		return(g_exit = 2, ft_putendl_fd("syntax error near unexpected", 2), NULL);
 	if (ambiguous_redirection(input, *env))
 		return (g_exit = 2, ft_putendl_fd("ambiguous redirect", 2), NULL);
+	if (redirect_errors(input, 0, NULL))
+		return (NULL);
 	return (cmds);
 }
