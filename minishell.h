@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 15:18:11 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/01 12:42:31 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ int		env_size(t_env *env);
 
 t_cmd	*parce(char *input, t_env **env);
 int		ambiguous_redirection(char *input, t_env *env);
+int		redirect_errors(char *input);
+
 
 char	*get_env_value(t_env *env, const char *key);
 char	*get_var_name(char *var);

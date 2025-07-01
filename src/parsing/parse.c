@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/25 10:03:16 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/01 12:43:32 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,41 @@ int	has_unclosed_quotes(char *input)
 	return (open);
 }
 
+static int	check_pipe_errors(char *input)
+{
+	//skip space
+	//check if '|' is in the beginning of the input // print syntax error
+	//input loop and loock for '|' if double '|' skip
+	//skip space
+	//if another '|' print error
+	//if in nothing print error
+	int		i;
+
+	i = 0;
+	while(input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
+		i++;
+	if (input[i] == '|')
+		return (g_exit = 258,
+			ft_putendl_fd("syntax error near unexpected token ", 2), 1);
+	while (input[i])
+	{
+		if (input[i] == '|' && input[i + 1] != '|')
+		{
+			i++;
+			while(input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
+				i++;
+			if (input[i] == '|')
+				return (g_exit = 258,
+					ft_putendl_fd("syntax error near unexpected token ", 2), 1);
+			if (input[i] == '\0')
+				return (g_exit = 258,
+					ft_putendl_fd("syntax error near unexpected token ", 2), 1);
+		}
+		i++;
+	}
+	return (0);
+}
+
 t_cmd	*parce(char *input, t_env **env)
 {
 	t_cmd	*cmds;
@@ -55,7 +90,10 @@ t_cmd	*parce(char *input, t_env **env)
 		return(g_exit = 2, ft_putendl_fd("syntax error near unexpected", 2), NULL);
 	if (ambiguous_redirection(input, *env))
 		return (g_exit = 2, ft_putendl_fd("ambiguous redirect", 2), NULL);
-	if (redirect_errors(input, 0, NULL))
+	if (redirect_errors(input))
 		return (NULL);
+	if (check_pipe_errors(input))
+		return (NULL);
+	//cmds = 
 	return (cmds);
 }

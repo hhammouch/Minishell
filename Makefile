@@ -3,7 +3,7 @@ FLAGS       = -Wall -Wextra -Werror -g
 LR			= -lreadline
 SRC         = main.c echo.c cd.c execute_command.c exit.c signals_handle.c src/env/shlvl_env.c \
 				src/env/environment.c src/env/env_utils.c src/tools/error_handling.c src/parsing/ambiguous.c \
-				src/parsing/parse.c src/builtin/builyin_utils.c src/builtin/env.c
+				src/parsing/parse.c src/builtin/builyin_utils.c src/builtin/env.c src/parsing/perrors.c
 LIBFT       = libft/libft.a
 
 all: $(NAME)
