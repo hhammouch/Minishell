@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/01 12:43:32 by hhammouc         ###   ########.fr       */
+/*   Created: 2025/05/24 09:34:42 by hhammouc          #+#    #+#             */
+/*   Updated: 2025/07/03 18:05:26 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,6 @@ t_cmd	*parce(char *input, t_env **env)
 		return (NULL);
 	if (check_pipe_errors(input))
 		return (NULL);
-	//cmds = 
+	cmds = input_tokenizer(input, env);
 	return (cmds);
 }

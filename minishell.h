@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/01 12:42:31 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/04 10:28:42 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,26 @@ typedef struct s_fd
 	int			pipfd[2];	
 }				t_fd;
 
+typedef enum e_tk_type
+{
+	TOKEN_WORD,
+	TOKEN_PIPE,
+	TOKEN_REDIR_OUT,
+	TOKEN_REDIR_IN,
+	TOKEN_REDIR_APPEND,
+	TOKEN_HEREDOC,
+	TOKEN_OR,
+	TOKEN_AND
+}						t_tk_type;
+
+typedef struct s_token
+{
+	t_tk_type		type;
+	char				*value;
+	struct s_token		*next;
+	struct s_token		*prev;
+}						t_token;
+
 
 int		handle_echo(char *input);
 int		cd_handel(char **input);
@@ -61,12 +81,20 @@ void	fds_init(t_fd	*fd);
 char	**env_to_str(t_env	*env);
 int		env_size(t_env *env);
 
-t_cmd	*parce(char *input, t_env **env);
-int		ambiguous_redirection(char *input, t_env *env);
-int		redirect_errors(char *input);
+t_cmd		*parce(char *input, t_env **env);
+int			ambiguous_redirection(char *input, t_env *env);
+int			redirect_errors(char *input);
+t_cmd		*input_tokenizer(char *input, t_env **env);
+void		token_process(t_token **type, char *input, int *i, t_env **env);
+int			is_special_char(char *line, int i);
+t_tk_type	get_token_type(char *line, int *i);
+void		push_back(char *value, t_token **head, t_tk_type type);
+void		word_process(char *input, int *i, t_env **env, char **value);
+void		dollar_skip(char *input, int *i);
 
 
 char	*get_env_value(t_env *env, const char *key);
 char	*get_var_name(char *var);
+
 
 #endif
