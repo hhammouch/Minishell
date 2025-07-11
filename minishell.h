@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/04 10:28:42 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/11 18:24:12 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,13 @@ typedef struct s_env
 typedef struct s_cmd
 {
 	char			**args;
+	char			**heredoc;
+	char			**outfile;
+	char			*cmd_path;
+	char			*infile;
+	pid_t			pid;
+	int				pipe;
+	int				append;
 	struct s_cmd	*next;
 }					t_cmd;
 
@@ -60,8 +67,8 @@ typedef enum e_tk_type
 
 typedef struct s_token
 {
-	t_tk_type		type;
 	char				*value;
+	t_tk_type			type;
 	struct s_token		*next;
 	struct s_token		*prev;
 }						t_token;
@@ -91,6 +98,23 @@ t_tk_type	get_token_type(char *line, int *i);
 void		push_back(char *value, t_token **head, t_tk_type type);
 void		word_process(char *input, int *i, t_env **env, char **value);
 void		dollar_skip(char *input, int *i);
+char		*alloc_result(char *result, char *tmp);
+void		env_var_process(char *input, int  *i, t_env **env, char **result);
+void		token_parse(t_token *tokens, t_cmd **cmds);
+t_cmd		*command_init(void);
+char		**ft_lockstr(char **arr, char *new_str);
+void		cmd_push_back(t_cmd **head, t_cmd *node);
+
+
+
+void		free_token_list(t_token **token_list);
+void		free_command_list(t_cmd **list);
+void		free_2d_array(char **arr);
+
+void	print_parsed_commands(t_cmd *cmds);
+void	print_tokens_debug(t_token *tokens);
+void	print_string_array(char **arr, const char *label);
+
 
 
 char	*get_env_value(t_env *env, const char *key);

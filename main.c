@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 16:01:50 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/11 18:29:47 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,15 @@ void	process_input(char *input, t_cmd **cmds, t_env **env)
 	envi = env_to_str(*env);
 	if (*input)
 		add_history(input);
-	*cmds =  parce(input, env); //pars
-	//free
+	printf("\n🚀 Processing input: '%s'\n", input); //remove
+	*cmds = parce(input, env); //pars
+	if (!cmds)
+	{
+		free_command_list(cmds);
+		free(input);
+		free_2d_array(envi);
+	}
+	print_parsed_commands(*cmds); //remove
 	//exec
 	//free
 }
@@ -41,7 +48,7 @@ int main(int argc, char **argv, char **envi)
 	//setup signals
 	ft_envinit(&env, envi);
 	ft_shell_lvl(&env);
-	
+
 	while (1)
 	{
 		input = readline("minishell>$ ");
@@ -51,9 +58,9 @@ int main(int argc, char **argv, char **envi)
 			break;
 		}
 		process_input(input, &cmds, &env);
+		free(input);
 		//printf("=======> %s\n", get_env_value(env, "HOME"));
 	}
-	
 	return (g_exit);
 }
 

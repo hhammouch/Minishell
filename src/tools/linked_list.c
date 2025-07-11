@@ -6,11 +6,23 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/14 09:42:47 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/04 10:23:01 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/11 12:08:17 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+void	cmd_push_back(t_cmd **head, t_cmd *node)
+{
+	t_cmd	**last;
+
+	last = head;
+	if (!node || !head)
+		return ;
+	while (*last)
+		last = &(*last)->next;
+	*last = node;
+}
 
 t_token	*add_node(char *value, t_tk_type type)
 {
