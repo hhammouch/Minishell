@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/11 18:24:12 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/14 12:40:49 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,9 @@ t_cmd		*command_init(void);
 char		**ft_lockstr(char **arr, char *new_str);
 void		cmd_push_back(t_cmd **head, t_cmd *node);
 
+
+//execution
+int			is_builtin(char *cmd);
 
 
 void		free_token_list(t_token **token_list);

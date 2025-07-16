@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 10:22:31 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/11 14:38:45 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 11:49:48 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,8 @@ char	*env_trim(char *s1)
 
 void	env_var_process(char *input, int  *i, t_env **env, char **result)
 {
-	char	*a;
-	char	*b;
+	char	*tmp;
+	char	*var;
 	int 	j;
 	char	*res;
 
@@ -51,19 +51,19 @@ void	env_var_process(char *input, int  *i, t_env **env, char **result)
 		(*i)++;
 	if (*i > j)
 	{
-		a = ft_substr(input, j, *i - j);
-		if (a)
+		tmp = ft_substr(input, j, *i - j);
+		if (tmp)
 		{
-			b = get_env_value(*env, a);
-			if (b)
+			var = get_env_value(*env, tmp);
+			if (var)
 			{
-				res = env_trim(b);
+				res = env_trim(var);
 				if (res)
 					*result = alloc_result(*result, res);
 			}
 			else
 				*result = alloc_result(*result, ft_strdup(""));
-			free(a);
+			free(tmp);
 		}
 	}
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   builyin_utils.c                                    :+:      :+:    :+:   */
+/*   builtin_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 14:39:30 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 15:14:59 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/14 12:40:56 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,16 @@ char	*get_var_name(char *var)
 	}
 	var_name[i] = '\0';
 	return (var_name);
+}
+
+int	is_builtin(char *cmd)
+{
+	if (!cmd || !cmd[0])
+		return (0);
+
+	return (!ft_strcmp(cmd, "echo") || !ft_strcmp(cmd, "pwd")
+		|| !ft_strcmp(cmd, "cd") || !ft_strcmp(cmd, "env")
+		|| !ft_strcmp(cmd, "epxort") || !ft_strcmp(cmd, "unset"));
 }
 
 // int main ()
