@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 09:01:59 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 09:15:59 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 12:14:12 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ char	**env_to_str(t_env	*env)
 	i = 0;
 	str = (char **)malloc(sizeof(char *) * (env_size(env) + 1));
 	if (!str)
-		return NULL;
+		return (NULL);
 	while (env)
 	{
 		str[i] = ft_strdup(env->value);
@@ -42,7 +42,7 @@ char	**env_to_str(t_env	*env)
 			while (i++)
 				free(str[i]);
 			free(str);
-			return NULL;
+			return (NULL);
 		}
 		env = env->next;
 		i++;

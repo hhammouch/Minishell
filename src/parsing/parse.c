@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/11 13:08:41 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 17:08:51 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ static void	set_quote_status(int *open, int *i, int nb)
 	(*i)++;
 	*open = nb;
 }
-
 
 int	has_unclosed_quotes(char *input)
 {
@@ -34,8 +33,8 @@ int	has_unclosed_quotes(char *input)
 			set_quote_status(&open, &i, 1);
 		else if (open == 0 && input[i] == '\'')
 			set_quote_status(&open, &i, 2);
-		else if ((open == 1 && input[i] == '\"') ||
-				(open == 2 && input[i] == '\''))
+		else if ((open == 1 && input[i] == '\"')
+			|| (open == 2 && input[i] == '\''))
 			set_quote_status(&open, &i, 0);
 		else
 			i++;
@@ -45,16 +44,10 @@ int	has_unclosed_quotes(char *input)
 
 static int	check_pipe_errors(char *input)
 {
-	//skip space
-	//check if '|' is in the beginning of the input // print syntax error
-	//input loop and loock for '|' if double '|' skip
-	//skip space
-	//if another '|' print error
-	//if in nothing print error
-	int		i;
+	int	i;
 
 	i = 0;
-	while(input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
+	while (input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
 		i++;
 	if (input[i] == '|')
 		return (g_exit = 258,
@@ -64,7 +57,7 @@ static int	check_pipe_errors(char *input)
 		if (input[i] == '|' && input[i + 1] != '|')
 		{
 			i++;
-			while(input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
+			while (input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
 				i++;
 			if (input[i] == '|')
 				return (g_exit = 258,
@@ -87,7 +80,8 @@ t_cmd	*parce(char *input, t_env **env)
 	if (!input || !*input)
 		return (NULL);
 	if (has_unclosed_quotes(input))
-		return(g_exit = 2, ft_putendl_fd("syntax error near unexpected", 2), NULL);
+		return (g_exit = 2,
+			ft_putendl_fd("syntax error near unexpected", 2), NULL);
 	if (ambiguous_redirection(input, *env))
 		return (g_exit = 2, ft_putendl_fd("ambiguous redirect", 2), NULL);
 	if (redirect_errors(input))

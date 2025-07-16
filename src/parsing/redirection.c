@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:04:17 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/11 12:58:06 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 17:03:37 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static void	redirection_process(t_cmd *cmd, t_token *current)
 				cmd->infile = ft_strdup(current->next->value);
 		}
 		else if (current->type == TOKEN_REDIR_OUT
-				|| current->type == TOKEN_REDIR_APPEND)
+			|| current->type == TOKEN_REDIR_APPEND)
 		{
 			redirection_update(&cmd->outfile, current);
 			if (current->type == TOKEN_REDIR_APPEND)
@@ -115,7 +115,7 @@ void	token_parse(t_token *tokens, t_cmd **cmds)
 			if (token->next)
 				token = token->next;
 			else
-				break;
+				break ;
 		}
 		token = token->next;
 	}

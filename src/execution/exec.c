@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 21:37:15 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/14 12:42:55 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 17:01:54 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ void	exec(t_cmd **cmds, t_env **env, char **envi, t_fd *fd)
 	while (current)
 	{
 		if (current->args && is_builtin(current->args[0]) && !current->pipe)
-		
-		current = current->next;
+			current = current->next;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 14:18:44 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 15:49:29 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 12:18:05 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ char	*get_env_value(t_env *env, const char *key)
 			if (env->value)
 				return (env->value + ft_strlen(key) + 1);
 			else
-				break;
+				break ;
 		}
 		free(var_name);
 		env = env->next;

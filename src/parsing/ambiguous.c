@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 13:01:08 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/25 08:01:27 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/16 17:09:21 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ static int	has_ambiguous_redirect(char *input, int *i, t_env *env)
 	var[j] = '\0';
 	value = get_env_value(env, var);
 	return (is_ambiguous(value));
-	
 }
 
 int	ambiguous_redirection(char *input, t_env *env)
