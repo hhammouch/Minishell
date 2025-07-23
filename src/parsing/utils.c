@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 17:12:14 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/16 16:59:40 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/22 13:37:34 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,6 @@ t_cmd	*input_tokenizer(char *input, t_env **env)
 	t_cmd	*cmds;
 	int		i;
 
-	printf("🔍 Tokenizing input: '%s'\n", input); //remove
 	tk_list = NULL;
 	cmds = NULL;
 	i = 0;
@@ -99,9 +98,6 @@ t_cmd	*input_tokenizer(char *input, t_env **env)
 		else
 			token_process(&tk_list, input, &i, env);
 	}
-	print_tokens_debug(tk_list); //remove
-
-    printf("🔧 Parsing tokens into commands...\n"); //remove
 	token_parse(tk_list, &cmds);
 	free_token_list(&tk_list);
 	return (cmds);

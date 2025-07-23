@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/14 12:40:49 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/22 16:20:31 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@
 # include <readline/history.h>
 # include <signal.h>
 # include <linux/limits.h>
+# define FAILURE 1
+# define SUCCESS 0
 
 extern int				g_exit;
 
@@ -74,7 +76,7 @@ typedef struct s_token
 }						t_token;
 
 
-int		handle_echo(char *input);
+
 int		cd_handel(char **input);
 void	execute_command(char **args);
 void	exit_handler(char **input);
@@ -107,16 +109,24 @@ void		cmd_push_back(t_cmd **head, t_cmd *node);
 
 
 //execution
-int			is_builtin(char *cmd);
+void	execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd);
+int		is_builtin(char *cmd);
+void	execut_builtin(char **args, t_env **env);
 
+
+int		stdout_dup(t_fd *fd, int newfd);
+int		stdin_dup(t_fd *fd, int newfd);
+void	fds_close(t_fd *fd);
+
+//builtin
+int		pwd(void);
+int		ft_env(t_env *env);
+int		echo(char ** );
 
 void		free_token_list(t_token **token_list);
 void		free_command_list(t_cmd **list);
 void		free_2d_array(char **arr);
 
-void	print_parsed_commands(t_cmd *cmds);
-void	print_tokens_debug(t_token *tokens);
-void	print_string_array(char **arr, const char *label);
 
 
 

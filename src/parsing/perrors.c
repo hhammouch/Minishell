@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 09:31:29 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/01 12:42:15 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:16:38 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static int	handle_single_redirect(char *input, int *i)
 	while (input[*i] == ' ' || input[*i] == '\t' || input[*i] == '\r')
 		(*i)++;
 	if (!input[*i] || input[*i] == '>' || input[*i] == '<' || input[*i] == '|')
-		return (g_exit = 2,
+		return (g_exit = 127,
 			ft_putendl_fd("syntax error near unexpected token ", 2), 1);
 	filename = get_filename(&input[*i]);
 	if (!filename)
@@ -108,7 +108,7 @@ static int	handle_single_redirect(char *input, int *i)
 	{
 		perror(filename);
 		free(filename);
-		return (g_exit = 2, 1);
+		return (g_exit = 127, 1);
 	}
 	free(filename);
 	return (0);
@@ -122,7 +122,7 @@ int	redirect_errors(char *input)
 	while (input[i])
 	{
 		if (check_unsupported_syntax(input))
-			return (g_exit = 2,
+			return (g_exit = 127,
 				ft_putendl_fd("syntax error near unexpected ", 2), 1);
 		if ((input[i] == '>' && input[i + 1] != '>') || (input[i] == '<'
 				&& input[i + 1] != '<'))

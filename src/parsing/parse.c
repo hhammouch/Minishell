@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/16 17:08:51 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:16:53 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static int	check_pipe_errors(char *input)
 	while (input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
 		i++;
 	if (input[i] == '|')
-		return (g_exit = 258,
+		return (g_exit = 127,
 			ft_putendl_fd("syntax error near unexpected token ", 2), 1);
 	while (input[i])
 	{
@@ -80,10 +80,10 @@ t_cmd	*parce(char *input, t_env **env)
 	if (!input || !*input)
 		return (NULL);
 	if (has_unclosed_quotes(input))
-		return (g_exit = 2,
+		return (g_exit = 127,
 			ft_putendl_fd("syntax error near unexpected", 2), NULL);
 	if (ambiguous_redirection(input, *env))
-		return (g_exit = 2, ft_putendl_fd("ambiguous redirect", 2), NULL);
+		return (g_exit = 127, ft_putendl_fd("ambiguous redirect", 2), NULL);
 	if (redirect_errors(input))
 		return (NULL);
 	if (check_pipe_errors(input))
