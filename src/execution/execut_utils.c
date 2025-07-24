@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 13:04:30 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 15:24:41 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/24 17:02:53 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	stdin_dup(t_fd *fd, int newfd)
 {
 	if (newfd < 0)
 		return (1);
-	if (dup2(newfd, STDERR_FILENO) == -1)
+	if (dup2(newfd, STDIN_FILENO) == -1)
 	{
 		perror("minishell: dup2");
 		fds_close(fd);
@@ -100,7 +100,7 @@ int	stdout_dup(t_fd *fd, int newfd)
 {
 	if (newfd < 0)
 		return (1);
-	if (dup2(newfd, STDERR_FILENO) == -1)
+	if (dup2(newfd, STDOUT_FILENO) == -1)
 	{
 		perror("minishell: dup2");
 		fds_close(fd);
