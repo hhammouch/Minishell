@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/22 16:40:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/22 21:41:21 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/23 17:42:17 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	print_handel(char *input)
 	i = 0;
 	while (input[i])
 	{
-		if (input[i] == '\\')
+		if (input[i] == '\\' && input[i + 1])
 			i++;
 		ft_putchar_fd(input[i], STDOUT_FILENO);
 		i++;
@@ -41,7 +41,7 @@ static void	print_args(char **inputs, int flag, int i)
 		if (inputs[i + 1])
 			ft_putchar_fd(' ', STDOUT_FILENO);
 		else if (!inputs[i + 1] && !flag)
-			ft_putchar_fd('\n', STDERR_FILENO);
+			ft_putchar_fd('\n', STDOUT_FILENO);
 		i++;
 	}
 }

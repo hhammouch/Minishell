@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 17:22:58 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/16 17:01:11 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/23 17:30:50 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,20 @@ void	env_expand(char *input, int *i, t_env **env, char **result)
 	{
 		(*i)++;
 		*result = alloc_result(*result, ft_itoa(g_exit));
-		if (input[*i + 1] == '|')
+		if (input[*i] && input[*i + 1] == '|')
 			g_exit = 0;
 		return ;
 	}
 	if (ft_isdigit(input[*i]))
 	{
 		(*i)++;
+		return ;
+	}
+	if (ft_strncmp(input + *i, "UID", 3) == 0 && 
+		(!ft_isalnum(input[*i + 3]) && input[*i + 3] != '_'))
+	{
+		*i += 3;
+		*result = alloc_result(*result, ft_itoa(getuid()));
 		return ;
 	}
 	env_var_process(input, i, env, result);
@@ -84,6 +91,11 @@ void	word_process(char *input, int *i, t_env **env, char **value)
 		if (tmp)
 			*value = alloc_result(*value, tmp);
 	}
+	else if (input[*i] == '\\' && input[*i + 1])
+    {
+		(*i)++;
+		char_handle(input[(*i)++], value);
+    }
 	else if (input[*i] == '$' && (ft_isalnum(input[*i + 1])
 			|| input[*i + 1] == '_' || input[*i + 1] == '?'))
 		env_expand(input, i, env, value);

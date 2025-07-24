@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/22 13:44:08 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/24 12:46:38 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int main(int argc, char **argv, char **envi)
 	(void)argv;
 	(void)argc;
 	cmds = NULL;
-	//setup signals 
+	signals_setup();
 	ft_envinit(&env, envi);
 	ft_shell_lvl(&env);
 

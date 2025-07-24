@@ -6,11 +6,40 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 13:10:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/22 13:15:34 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/24 15:36:17 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+void	wait_children(t_cmd *cmds)
+{
+	t_cmd		*current;
+	int			status;
+
+	current = cmds;
+	while (current)
+	{
+		if (current->pid > 0)
+		{
+			if (waitpid(current->pid, &status, 0) == -1)
+			{
+				perror("minishell: waitpid");
+				g_exit = EXIT_FAILURE;
+				return ;
+			}
+			if (WIFEXITED(status))
+				g_exit = WEXITSTATUS(status);
+			else if (WIFSIGNALED(status))
+			{
+				g_exit = WTERMSIG(status) + 128;
+				if (g_exit == 131)
+					ft_putendl_fd("Quit: 3", STDERR_FILENO);
+			}
+		}
+		current = current->next;
+	}
+}
 
 void	fds_close(t_fd *fd)
 {

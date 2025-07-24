@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/22 16:20:31 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/24 16:43:25 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,14 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include "libft/libft.h"
+# include "gnl/get_next_line.h"
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <signal.h>
 # include <linux/limits.h>
+# include <dirent.h>
+# include <termios.h>
+# include <fcntl.h>
 # define FAILURE 1
 # define SUCCESS 0
 
@@ -50,9 +54,9 @@ typedef struct s_cmd
 
 typedef struct s_fd
 {
+	int			pipfd[2];
 	int			infd;	
 	int			outfd;	
-	int			pipfd[2];	
 }				t_fd;
 
 typedef enum e_tk_type
@@ -122,6 +126,24 @@ void	fds_close(t_fd *fd);
 int		pwd(void);
 int		ft_env(t_env *env);
 int		echo(char ** );
+
+int		set_executable_paths(char **envi, t_cmd *cmds);
+
+
+
+void		function_exit(t_fd *fd, int status);
+void		files_handler(t_cmd *cmd, t_fd *fd);
+int			check_if_dir(char *cmd);
+void		path_error(char *msg, char *cmd);
+
+int			my_heredoc(char *limiter, t_env *env);
+int			open_redir(t_cmd *current, t_fd *fd);
+void		wait_children(t_cmd *cmds);
+
+void		reset_terminal(void);
+void		signals_setup(void);
+void		heredoc_signal(int sig);
+
 
 void		free_token_list(t_token **token_list);
 void		free_command_list(t_cmd **list);

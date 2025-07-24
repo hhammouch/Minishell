@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 18:09:32 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/05/26 10:17:20 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/24 16:15:12 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,13 @@ static char	*add_word(char const *s, char c)
 	size_t	i;
 
 	i = 0;
-	while ((s[i] != c || s[i] != ' ') && s[i])
+	while (s[i] != c && s[i])
 		i++;
 	p = malloc(sizeof(char) * (i + 1));
 	if (!p)
 		return (NULL);
 	i = 0;
-	while ((s[i] != c || s[i] != ' ') && s[i])
+	while (s[i] != c && s[i])
 	{
 		p[i] = s[i];
 		i++;
@@ -74,9 +74,9 @@ static char	**fill(char const *s, char c, char **str)
 	j = 0;
 	while (s[i])
 	{
-		while ((s[i] == c || s[i] == ' ') && s[i])
+		while (s[i] == c && s[i])
 			i++;
-		if ((s[i] != c || s[i] != ' ') && s[i])
+		if (s[i] != c && s[i])
 		{
 			str[j] = add_word(&s[i], c);
 			if (!str[j])
@@ -85,7 +85,7 @@ static char	**fill(char const *s, char c, char **str)
 				return (NULL);
 			}
 			j++;
-			while ((s[i] != c || s[i] != ' ') && s[i])
+			while (s[i] != c && s[i])
 				i++;
 		}
 	}
