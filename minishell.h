@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 16:43:25 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 13:12:27 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,7 @@ void	fds_close(t_fd *fd);
 int		pwd(void);
 int		ft_env(t_env *env);
 int		echo(char ** );
+void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd);
 
 int		set_executable_paths(char **envi, t_cmd *cmds);
 
@@ -148,7 +149,7 @@ void		heredoc_signal(int sig);
 void		free_token_list(t_token **token_list);
 void		free_command_list(t_cmd **list);
 void		free_2d_array(char **arr);
-
+void		free_env(t_env **env);
 
 
 

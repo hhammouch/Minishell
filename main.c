@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 12:46:38 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 14:53:26 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,9 @@ void	process_input(char *input, t_cmd **cmds, t_env **env)
 	}
 	cur = *cmds;
 	execut(cmds, env, envi, &fd);
-	//free
+	free_command_list(cmds);
+	free(input);
+	free_2d_array(envi);
 }
 
 int main(int argc, char **argv, char **envi)
@@ -50,18 +52,17 @@ int main(int argc, char **argv, char **envi)
 	signals_setup();
 	ft_envinit(&env, envi);
 	ft_shell_lvl(&env);
-
 	while (1)
 	{
 		input = readline("minishell>$ ");
 		if (!input)
 		{
-			printf("exit\n");
-			break;
+			ft_putendl_fd("exit", 1);
+			break ;
 		}
 		process_input(input, &cmds, &env);
-		free(input);
-		//printf("=======> %s\n", get_env_value(env, "HOME"));
 	}
+	free_env(&env);
+	reset_terminal();
 	return (g_exit);
 }

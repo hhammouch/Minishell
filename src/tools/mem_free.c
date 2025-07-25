@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/11 12:26:48 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/11 18:18:27 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 13:09:09 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,22 @@ void	free_token_list(t_token **token_list)
 		current = next;
 	}
 	*token_list = NULL;
+}
+
+void	free_env(t_env **env)
+{
+	t_env	*tmp;
+
+	if (!env || !*env)
+		return ;
+	while (*env)
+	{
+		tmp = *env;
+		*env = (*env)->next;
+		free(tmp->value);
+		free(tmp);
+	}
+	*env = NULL;
 }
 
 void	free_2d_array(char **arr)

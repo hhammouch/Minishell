@@ -7,7 +7,7 @@ SRC         = main.c cd.c execute_command.c exit.c signals_handle.c src/env/shlv
 				src/parsing/tokenizer.c src/tools/linked_list.c  src/tools//mem_free.c  src/parsing/redirection.c \
 				src/tools/helper.c src/execution/exec.c src/execution/execut_utils.c  src/execution/utils.c \
 				src/builtin/pwd.c src/builtin/echo.c src/execution/error.c src/tools/signals.c src/execution/cmd_path.c \
-				gnl/get_next_line.c gnl/get_next_line_utils.c src/execution/heredoc.c
+				gnl/get_next_line.c gnl/get_next_line_utils.c src/execution/heredoc.c src/builtin/exit.c
 LIBFT       = libft/libft.a
 
 all: $(NAME)

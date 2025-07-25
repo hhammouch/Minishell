@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 13:10:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 15:36:17 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 10:28:03 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	wait_children(t_cmd *cmds)
 			{
 				g_exit = WTERMSIG(status) + 128;
 				if (g_exit == 131)
-					ft_putendl_fd("Quit: 3", STDERR_FILENO);
+					ft_putendl_fd("Quit: 3", 2);
 			}
 		}
 		current = current->next;
@@ -43,15 +43,15 @@ void	wait_children(t_cmd *cmds)
 
 void	fds_close(t_fd *fd)
 {
-	if (fd->infd >= 0)
+	if (fd->infd >= 0 && fd->infd != STDIN_FILENO)
 	{
 		close(fd->infd);
-		fd->infd = -1;
+		fd->infd = STDIN_FILENO;
 	}
-	if (fd->outfd >= 0)
+	if (fd->outfd >= 0 && fd->outfd != STDOUT_FILENO)
 	{
 		close(fd->outfd);
-		fd->outfd = -1;
+		fd->outfd = STDOUT_FILENO;
 	}
 	if (fd->pipfd[0] >= 0)
 	{

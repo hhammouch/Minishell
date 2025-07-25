@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 21:37:15 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 16:49:14 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 13:12:09 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,11 @@ static void	child_process(t_cmd *cmd, t_fd *fd, t_env **env, char **envi)
 		ft_putendl_fd(": command not found", 2);
 		function_exit(fd, 127);
 	}
-	close(fd->pipfd[0]);
+	if (fd->pipfd[0] >= 0)
+		close(fd->pipfd[0]);
 	reset_terminal();
 	execve(cmd->cmd_path, cmd->args, envi);
-	perror("minishell: exeve");
+	perror("minishell: execve");
 	function_exit(fd, 1);
 }
 
@@ -47,11 +48,15 @@ static int	incmd_execut(t_fd *fd, t_cmd *cmds, t_env **env, char **envi)
 		child_process(cmds, fd, env, envi); 
 	else
 	{
-		close(fd->pipfd[1]);
-		if (fd->infd != STDIN_FILENO)
+		if (fd->pipfd[1] >= 0)
+			close(fd->pipfd[1]);
+		if (fd->infd != STDIN_FILENO && fd->infd >= 0)
 			close(fd->infd);
 		if (!cmds->next || cmds->next->infile || cmds->next->heredoc)
-			close(fd->pipfd[0]);
+		{
+			if (fd->pipfd[0] >= 0)
+				close(fd->pipfd[0]);
+		}
 		else
 			fd->infd = fd->pipfd[0];
 	}
@@ -65,8 +70,8 @@ static int	execut_built(t_cmd *current, t_env **env, t_fd *fd)
 
 	if (current->infile && fd->infd == -1)
 		return (g_exit = 1, 1);
-	stdin_copy = dup(STDIN_FILENO);
-	stdout_copy = dup(STDOUT_FILENO);
+	stdin_copy = dup(0);
+	stdout_copy = dup(1);
 	if (current->outfile)
 		if (stdout_dup(fd, fd->outfd) == 1)
 			return (g_exit = 1, 1);
@@ -75,11 +80,13 @@ static int	execut_built(t_cmd *current, t_env **env, t_fd *fd)
 		return (g_exit = 1, 1);
 	if (stdout_dup(fd, stdout_copy) == 1)
 		return (g_exit = 1, 1);
-	close(stdin_copy);
-	close(stdout_copy);
-	if (fd->infd != STDERR_FILENO)
+	if (stdin_copy >= 0)
+		close(stdin_copy);
+	if (stdout_copy >= 0)
+		close(stdout_copy);
+	if (fd->infd != STDIN_FILENO && fd->infd >= 0)
 		close(fd->infd);
-	if (fd->outfd != STDERR_FILENO)
+	if (fd->outfd != STDOUT_FILENO && fd->outfd >= 0)
 		close(fd->outfd);
 	return (0);
 }
@@ -122,6 +129,11 @@ void	execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd)
 		if (current->args && is_builtin(current->args[0]) && !current->pipe
 			&& !prv_pip)
 			execut_built(current, env, fd);
+		else if (current->args && !ft_strcmp(current->args[0], "exit"))
+		{
+			if (!current->pipe && !prv_pip)
+				my_exit(current->args, cmds, env, fd);
+		}
 		else if (current->args && current->args[0])
 			if (incmd_execut(fd, current, env, envi) == 1)
 				break ;
