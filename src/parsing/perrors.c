@@ -6,32 +6,9 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 09:31:29 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/21 09:16:38 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 10:31:17 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-/*
-** Parser Error Handling Module
-**
-** This module provides comprehensive syntax validation for shell input parsing.
-** It performs pre-parsing error detection to catch common shell syntax errors
-** before tokenization and command execution.
-**
-** Key functionalities:
-** - Detects unsupported syntax (semicolons, triple pipes)
-** - Validates redirection operator syntax (>, <)
-** - Extracts and validates redirection target filenames
-** - Handles quote-aware parsing to ignore syntax inside quotes
-** - Provides detailed error messages for syntax violations
-**
-** Functions:
-** - check_unsupported_syntax(): Detects forbidden shell constructs
-** - get_filename(): Extracts filenames from redirection arguments
-** - handle_single_redirect(): Processes single redirection operators
-** - redirect_errors(): Main validation function for redirection syntax
-**
-** Note: Only validates single redirections (>, <), ignores double (>>, <<)
-*/
 
 #include "../../minishell.h"
 
@@ -94,7 +71,7 @@ static int	handle_single_redirect(char *input, int *i)
 	while (input[*i] == ' ' || input[*i] == '\t' || input[*i] == '\r')
 		(*i)++;
 	if (!input[*i] || input[*i] == '>' || input[*i] == '<' || input[*i] == '|')
-		return (g_exit = 127,
+		return (g_exit = 2,
 			ft_putendl_fd("syntax error near unexpected token ", 2), 1);
 	filename = get_filename(&input[*i]);
 	if (!filename)
@@ -108,7 +85,7 @@ static int	handle_single_redirect(char *input, int *i)
 	{
 		perror(filename);
 		free(filename);
-		return (g_exit = 127, 1);
+		return (g_exit = 1, 1);
 	}
 	free(filename);
 	return (0);

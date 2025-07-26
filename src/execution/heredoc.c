@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 14:28:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 15:31:03 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 16:33:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,19 @@ static void	expand_variables(t_env *env, char *line, int fd)
 	char	*var_value;
 	char	*var_name;
 
-	int	i, (j);
+	int	i, (start);
 	i = 0;
 	while (line[i])
 	{
 		if (line[i] == '$' && line[i + 1] && ft_isalpha(line[i + 1]))
 		{
 			i++;
-			j = 0;
-			var_name = malloc(sizeof(char) * (ft_strlen(line) + 1));
+			start = i;
+			while (line[i] && (ft_isalnum(line[i]) || line[i] == '_'))
+				i++;
+			var_name = ft_substr(line, start, i - start);
 			if (!var_name)
 				return ;
-			while (line[i] && (ft_isalnum(line[i]) || line[i] == '_'))
-				var_name[j++] = line[i++];
-			var_name[j] = '\0';
 			var_value = get_env_value(env, var_name);
 			if (var_value)
 				ft_putstr_fd(var_value, fd);

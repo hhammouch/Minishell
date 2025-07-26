@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/25 14:53:26 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 10:11:06 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,8 @@ void	process_input(char *input, t_cmd **cmds, t_env **env)
 	if (*input)
 		add_history(input);
 	*cmds = parce(input, env); //pars
-	if (!cmds)
+	if (!*cmds)
 	{
-		free_command_list(cmds);
 		free(input);
 		free_2d_array(envi);
 		return ;
@@ -64,5 +63,7 @@ int main(int argc, char **argv, char **envi)
 	}
 	free_env(&env);
 	reset_terminal();
+	rl_clear_history();
+	rl_cleanup_after_signal();
 	return (g_exit);
 }

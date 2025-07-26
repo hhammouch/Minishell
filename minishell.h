@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/25 13:12:27 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 10:00:52 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 # include <dirent.h>
 # include <termios.h>
 # include <fcntl.h>
+# include <errno.h>
 # define FAILURE 1
 # define SUCCESS 0
 
@@ -80,19 +81,20 @@ typedef struct s_token
 }						t_token;
 
 
-
-int		cd_handel(char **input);
-void	execute_command(char **args);
-void	exit_handler(char **input);
-void	signal_handle(void);
-int		ft_envinit(t_env **env, char **envi);
-void	push_env(t_env **head, char *value);
-void	ft_shell_lvl(t_env **env);
-void	default_env_init(t_env **env); // env -i PATH=/usr/bin ./minishell
-void	process_input(char *input, t_cmd **mds, t_env **env);
-void	fds_init(t_fd	*fd);
-char	**env_to_str(t_env	*env);
-int		env_size(t_env *env);
+void		signal_handle(void);
+int			ft_envinit(t_env **env, char **envi);
+void		push_env(t_env **head, char *value);
+void		ft_shell_lvl(t_env **env);
+void		default_env_init(t_env **env); // env -i PATH=/usr/bin ./minishell
+void		process_input(char *input, t_cmd **mds, t_env **env);
+void		fds_init(t_fd	*fd);
+char		**env_to_str(t_env	*env);
+int			env_size(t_env *env);
+void		env_sort(char **env_arr);
+char		*get_var_value(char *var);
+int			print_sorted_env(t_env *env);
+int			is_valid_env_var_name(char *var);
+void		append_env_value(t_env *env, char *var);
 
 t_cmd		*parce(char *input, t_env **env);
 int			ambiguous_redirection(char *input, t_env *env);
@@ -113,22 +115,25 @@ void		cmd_push_back(t_cmd **head, t_cmd *node);
 
 
 //execution
-void	execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd);
-int		is_builtin(char *cmd);
-void	execut_builtin(char **args, t_env **env);
+void		execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd);
+int			is_builtin(char *cmd);
+void		execut_builtin(char **args, t_env **env);
 
 
-int		stdout_dup(t_fd *fd, int newfd);
-int		stdin_dup(t_fd *fd, int newfd);
-void	fds_close(t_fd *fd);
+int			stdout_dup(t_fd *fd, int newfd);
+int			stdin_dup(t_fd *fd, int newfd);
+void		fds_close(t_fd *fd);
 
 //builtin
-int		pwd(void);
-int		ft_env(t_env *env);
-int		echo(char ** );
-void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd);
+int			pwd(void);
+int			ft_env(t_env *env);
+int			echo(char ** );
+void		my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd);
+int			my_cd(char **args, t_env **env);
+int			my_unset(char **args, t_env **env);
+int			my_export(char **args, t_env **env);
 
-int		set_executable_paths(char **envi, t_cmd *cmds);
+int			set_executable_paths(char **envi, t_cmd *cmds);
 
 
 
@@ -153,8 +158,8 @@ void		free_env(t_env **env);
 
 
 
-char	*get_env_value(t_env *env, const char *key);
-char	*get_var_name(char *var);
+char		*get_env_value(t_env *env, const char *key);
+char		*get_var_name(char *var);
 
 
 #endif

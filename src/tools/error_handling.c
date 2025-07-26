@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 08:54:36 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/06/24 08:58:19 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/25 16:36:34 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 void	fds_init(t_fd	*fd)
 {
+	if (!fd)
+		return ;
 	fd->infd = -1;
 	fd->outfd = -1;
 	fd->pipfd[0] = -1;

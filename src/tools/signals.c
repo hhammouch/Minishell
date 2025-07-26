@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 12:30:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 16:25:25 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 10:12:54 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void	signals_handler(int sig)
 {
 	if (sig == SIGINT)
 	{
-		g_exit = FAILURE;
+		g_exit = 130;
 		write(1, "\n", 1);
 		rl_on_new_line();
 		rl_replace_line("", 0);
