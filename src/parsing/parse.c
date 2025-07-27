@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 10:16:28 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:29:32 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,30 @@ t_cmd	*parce(char *input, t_env **env)
 		return (NULL);
 	cmds = input_tokenizer(input, env);
 	return (cmds);
+}
+
+void	env_expand(char *input, int *i, t_env **env, char **result)
+{
+	(*i)++;
+	if (input[*i] == '?')
+	{
+		(*i)++;
+		*result = alloc_result(*result, ft_itoa(g_exit));
+		if (input[*i] && input[*i + 1] == '|')
+			g_exit = 0;
+		return ;
+	}
+	if (ft_isdigit(input[*i]))
+	{
+		(*i)++;
+		return ;
+	}
+	if (ft_strncmp(input + *i, "UID", 3) == 0
+		&& (!ft_isalnum(input[*i + 3]) && input[*i + 3] != '_'))
+	{
+		*i += 3;
+		*result = alloc_result(*result, ft_itoa(getuid()));
+		return ;
+	}
+	env_var_process(input, i, env, result);
 }

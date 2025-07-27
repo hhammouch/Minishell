@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 17:44:31 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/25 18:27:49 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 11:55:18 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	update_pwd(t_env *env)
 
 	if (!getcwd(cwd, sizeof(cwd)))
 		return (1);
-	while(env)
+	while (env)
 	{
 		var_name = get_var_name(env->value);
 		if (!var_name)
@@ -46,7 +46,7 @@ int	update_oldpwd(t_env *env)
 	char	*var_name;
 	char	cwd[PATH_MAX];
 	char	*oldpwd;
-	
+
 	if (!getcwd(cwd, sizeof(cwd)))
 		return (1);
 	while (env)

@@ -1,7 +1,7 @@
 NAME        = minishell
-FLAGS       = -Wall -Wextra -Werror -g
+FLAGS       = -Wall -Wextra -Werror -g 
 LR			= -lreadline
-SRC         = main.c signals_handle.c src/env/shlvl_env.c \
+SRC         = main.c src/env/shlvl_env.c \
 				src/env/environment.c src/env/env_utils.c src/tools/error_handling.c src/parsing/ambiguous.c \
 				src/parsing/parse.c src/parsing/utils.c src/builtin/builtin_utils.c src/builtin/env.c src/parsing/perrors.c \
 				src/parsing/tokenizer.c src/tools/linked_list.c  src/tools//mem_free.c  src/parsing/redirection.c \

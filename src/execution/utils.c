@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 13:10:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/25 10:28:03 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:30:00 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ void	wait_children(t_cmd *cmds)
 	t_cmd		*current;
 	int			status;
 
+	signals_ignore();
 	current = cmds;
 	while (current)
 	{

@@ -6,37 +6,11 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 17:22:58 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/23 17:30:50 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 12:15:02 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
-void	env_expand(char *input, int *i, t_env **env, char **result)
-{
-	(*i)++;
-	if (input[*i] == '?')
-	{
-		(*i)++;
-		*result = alloc_result(*result, ft_itoa(g_exit));
-		if (input[*i] && input[*i + 1] == '|')
-			g_exit = 0;
-		return ;
-	}
-	if (ft_isdigit(input[*i]))
-	{
-		(*i)++;
-		return ;
-	}
-	if (ft_strncmp(input + *i, "UID", 3) == 0 && 
-		(!ft_isalnum(input[*i + 3]) && input[*i + 3] != '_'))
-	{
-		*i += 3;
-		*result = alloc_result(*result, ft_itoa(getuid()));
-		return ;
-	}
-	env_var_process(input, i, env, result);
-}
 
 char	*quotes_handler(char *input, int *i, t_env **env, char quote)
 {
@@ -77,25 +51,29 @@ static void	char_handle(char c, char **value)
 	free(tmp);
 }
 
-void	word_process(char *input, int *i, t_env **env, char **value)
+static void	handle_quotes(char *input, int *i, t_env **env, char **value)
 {
-	char	*home;
 	char	*quote;
 	char	*tmp;
 
+	quote = &input[*i];
+	tmp = quotes_handler(input, i, env, *quote);
+	if (tmp)
+		*value = alloc_result(*value, tmp);
+}
+
+void	word_process(char *input, int *i, t_env **env, char **value)
+{
+	char	*home;
+
 	dollar_skip(input, i);
 	if (input[*i] == '"' || input[*i] == '\'')
-	{
-		quote = &input[*i];
-		tmp = quotes_handler(input, i, env, *quote);
-		if (tmp)
-			*value = alloc_result(*value, tmp);
-	}
+		handle_quotes(input, i, env, value);
 	else if (input[*i] == '\\' && input[*i + 1])
-    {
+	{
 		(*i)++;
 		char_handle(input[(*i)++], value);
-    }
+	}
 	else if (input[*i] == '$' && (ft_isalnum(input[*i + 1])
 			|| input[*i + 1] == '_' || input[*i + 1] == '?'))
 		env_expand(input, i, env, value);

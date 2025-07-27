@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 12:03:32 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 12:40:00 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	check_if_dir(char *cmd)
 		return (closedir(dir), exit(2), 1);
 	}
 	else if (dir && (ft_strchr(cmd, '/')))
-		return (closedir(dir),path_error(": is a directory\n", cmd),
+		return (closedir(dir), path_error(": is a directory\n", cmd),
 			exit(126), 1);
 	else if (dir)
 		closedir(dir);

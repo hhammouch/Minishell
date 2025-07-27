@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/22 16:40:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 17:00:38 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 11:58:04 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static void	print_args(char **inputs, int i)
 	}
 }
 
-static int is_n(char *arg)
+static int	is_n(char *arg)
 {
 	int	i;
 
@@ -47,10 +47,10 @@ static int is_n(char *arg)
 	i++;
 	while (arg[i] == 'n')
 		i++;
-	return arg[i] == '\0';
+	return (arg[i] == '\0');
 }
 
-int echo(char **input)
+int	echo(char **input)
 {
 	int	i;
 	int	flag;
@@ -65,5 +65,5 @@ int echo(char **input)
 	print_args(input, i);
 	if (!flag)
 		ft_putchar_fd('\n', STDOUT_FILENO);
-	return 0;
+	return (0);
 }

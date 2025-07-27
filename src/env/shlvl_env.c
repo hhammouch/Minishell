@@ -6,11 +6,26 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/23 17:55:06 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 10:02:45 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+void	free_env_array(char **env_arr)
+{
+    int	i;
+
+    if (!env_arr)
+        return ;
+    i = 0;
+    while (env_arr[i])
+    {
+        free(env_arr[i]);
+        i++;
+    }
+    free(env_arr);
+}
 
 void	default_env_init(t_env **env)
 {
@@ -53,6 +68,8 @@ void	ft_shell_lvl(t_env **env)
 	if (shlvl < 0)
 		shlvl = 0;
 	shlvl_str = ft_itoa(shlvl);
+	if (!shlvl_str)
+		return ;
 	new_value = ft_strjoin("SHLVL=", shlvl_str);
 	free(shlvl_str);
 	if (!new_value)

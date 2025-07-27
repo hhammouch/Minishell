@@ -6,39 +6,38 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 10:00:52 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:30:00 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include "gnl/get_next_line.h"
+# include "libft/libft.h"
+# include <dirent.h>
+# include <errno.h>
+# include <fcntl.h>
+# include <linux/limits.h>
+# include <readline/history.h>
+# include <readline/readline.h>
+# include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>
-# include <unistd.h>
 # include <sys/types.h>
 # include <sys/wait.h>
-# include "libft/libft.h"
-# include "gnl/get_next_line.h"
-# include <readline/readline.h>
-# include <readline/history.h>
-# include <signal.h>
-# include <linux/limits.h>
-# include <dirent.h>
 # include <termios.h>
-# include <fcntl.h>
-# include <errno.h>
+# include <unistd.h>
 # define FAILURE 1
 # define SUCCESS 0
 
-extern int				g_exit;
+extern int			g_exit;
 
 typedef struct s_env
 {
-	char				*value;
-	struct s_env		*next;
-}	                    t_env;
-
+	char			*value;
+	struct s_env	*next;
+}					t_env;
 
 typedef struct s_cmd
 {
@@ -55,10 +54,10 @@ typedef struct s_cmd
 
 typedef struct s_fd
 {
-	int			pipfd[2];
-	int			infd;	
-	int			outfd;	
-}				t_fd;
+	int				pipfd[2];
+	int				infd;
+	int				outfd;
+}					t_fd;
 
 typedef enum e_tk_type
 {
@@ -70,96 +69,92 @@ typedef enum e_tk_type
 	TOKEN_HEREDOC,
 	TOKEN_OR,
 	TOKEN_AND
-}						t_tk_type;
+}					t_tk_type;
 
 typedef struct s_token
 {
-	char				*value;
-	t_tk_type			type;
-	struct s_token		*next;
-	struct s_token		*prev;
-}						t_token;
+	char			*value;
+	t_tk_type		type;
+	struct s_token	*next;
+	struct s_token	*prev;
+}					t_token;
 
+void				signal_handle(void);
+int					ft_envinit(t_env **env, char **envi);
+void				push_env(t_env **head, char *value);
+void				ft_shell_lvl(t_env **env);
+void				default_env_init(t_env **env);
+void				process_input(char *input, t_cmd **mds, t_env **env);
+void				fds_init(t_fd *fd);
+char				**env_to_str(t_env *env);
+int					env_size(t_env *env);
+void				env_sort(char **env_arr);
+char				*get_var_value(char *var);
+int					print_sorted_env(t_env *env);
+int					is_valid_env_var_name(char *var);
+void				append_env_value(t_env *env, char *var);
 
-void		signal_handle(void);
-int			ft_envinit(t_env **env, char **envi);
-void		push_env(t_env **head, char *value);
-void		ft_shell_lvl(t_env **env);
-void		default_env_init(t_env **env); // env -i PATH=/usr/bin ./minishell
-void		process_input(char *input, t_cmd **mds, t_env **env);
-void		fds_init(t_fd	*fd);
-char		**env_to_str(t_env	*env);
-int			env_size(t_env *env);
-void		env_sort(char **env_arr);
-char		*get_var_value(char *var);
-int			print_sorted_env(t_env *env);
-int			is_valid_env_var_name(char *var);
-void		append_env_value(t_env *env, char *var);
+t_cmd				*parce(char *input, t_env **env);
+int					ambiguous_redirection(char *input, t_env *env);
+int					redirect_errors(char *input);
+t_cmd				*input_tokenizer(char *input, t_env **env);
+void				token_process(t_token **type, char *input, int *i,
+						t_env **env);
+int					is_special_char(char *line, int i);
+t_tk_type			get_token_type(char *line, int *i);
+void				push_back(char *value, t_token **head, t_tk_type type);
+void				word_process(char *input, int *i, t_env **env,
+						char **value);
+void				dollar_skip(char *input, int *i);
+char				*alloc_result(char *result, char *tmp);
+void				env_var_process(char *input, int *i, t_env **env,
+						char **result);
+void				token_parse(t_token *tokens, t_cmd **cmds);
+t_cmd				*command_init(void);
+char				**ft_lockstr(char **arr, char *new_str);
+void				cmd_push_back(t_cmd **head, t_cmd *node);
+void				env_expand(char *input, int *i, t_env **env, char **result);
 
-t_cmd		*parce(char *input, t_env **env);
-int			ambiguous_redirection(char *input, t_env *env);
-int			redirect_errors(char *input);
-t_cmd		*input_tokenizer(char *input, t_env **env);
-void		token_process(t_token **type, char *input, int *i, t_env **env);
-int			is_special_char(char *line, int i);
-t_tk_type	get_token_type(char *line, int *i);
-void		push_back(char *value, t_token **head, t_tk_type type);
-void		word_process(char *input, int *i, t_env **env, char **value);
-void		dollar_skip(char *input, int *i);
-char		*alloc_result(char *result, char *tmp);
-void		env_var_process(char *input, int  *i, t_env **env, char **result);
-void		token_parse(t_token *tokens, t_cmd **cmds);
-t_cmd		*command_init(void);
-char		**ft_lockstr(char **arr, char *new_str);
-void		cmd_push_back(t_cmd **head, t_cmd *node);
+// execution
+void				execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd);
+int					is_builtin(char *cmd);
+void				execut_builtin(char **args, t_env **env);
 
+int					stdout_dup(t_fd *fd, int newfd);
+int					stdin_dup(t_fd *fd, int newfd);
+void				fds_close(t_fd *fd);
 
-//execution
-void		execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd);
-int			is_builtin(char *cmd);
-void		execut_builtin(char **args, t_env **env);
+// builtin
+int					pwd(void);
+int					ft_env(t_env *env);
+int					echo(char **input);
+void				my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd);
+int					my_cd(char **args, t_env **env);
+int					my_unset(char **args, t_env **env);
+int					my_export(char **args, t_env **env);
 
+int					set_executable_paths(char **envi, t_cmd *cmds);
 
-int			stdout_dup(t_fd *fd, int newfd);
-int			stdin_dup(t_fd *fd, int newfd);
-void		fds_close(t_fd *fd);
+void				function_exit(t_fd *fd, int status);
+void				files_handler(t_cmd *cmd, t_fd *fd);
+int					check_if_dir(char *cmd);
+void				path_error(char *msg, char *cmd);
 
-//builtin
-int			pwd(void);
-int			ft_env(t_env *env);
-int			echo(char ** );
-void		my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd);
-int			my_cd(char **args, t_env **env);
-int			my_unset(char **args, t_env **env);
-int			my_export(char **args, t_env **env);
+int					my_heredoc(char *limiter, t_env *env);
+int					open_redir(t_cmd *current, t_fd *fd);
+void				wait_children(t_cmd *cmds);
 
-int			set_executable_paths(char **envi, t_cmd *cmds);
+void				reset_terminal(void);
+void				signals_setup(void);
+void				heredoc_signal(int sig);
+void				signals_ignore(void);
 
-
-
-void		function_exit(t_fd *fd, int status);
-void		files_handler(t_cmd *cmd, t_fd *fd);
-int			check_if_dir(char *cmd);
-void		path_error(char *msg, char *cmd);
-
-int			my_heredoc(char *limiter, t_env *env);
-int			open_redir(t_cmd *current, t_fd *fd);
-void		wait_children(t_cmd *cmds);
-
-void		reset_terminal(void);
-void		signals_setup(void);
-void		heredoc_signal(int sig);
-
-
-void		free_token_list(t_token **token_list);
-void		free_command_list(t_cmd **list);
-void		free_2d_array(char **arr);
-void		free_env(t_env **env);
-
-
-
-char		*get_env_value(t_env *env, const char *key);
-char		*get_var_name(char *var);
-
+void				free_token_list(t_token **token_list);
+void				free_command_list(t_cmd **list);
+void				free_2d_array(char **arr);
+void				free_env(t_env **env);
+void				free_env_array(char **env_arr);
+char				*get_env_value(t_env *env, const char *key);
+char				*get_var_name(char *var);
 
 #endif

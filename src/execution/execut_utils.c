@@ -6,12 +6,11 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 13:04:30 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/24 17:06:32 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 11:52:34 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
 
 int	open_outfile(t_fd *fd, t_cmd *cmd)
 {
@@ -19,7 +18,6 @@ int	open_outfile(t_fd *fd, t_cmd *cmd)
 
 	if (fd->outfd >= 0)
 		close(fd->outfd);
-	fd->outfd = -1;
 	i = 0;
 	while (cmd->outfile[i])
 	{

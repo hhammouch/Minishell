@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 09:01:59 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 09:47:39 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 10:08:40 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,8 @@ char	**env_to_str(t_env	*env)
 		str[i] = ft_strdup(env->value);
 		if (!str[i])
 		{
-			while (i++)
-				free(str[i]);
+			while (i > 0)
+				free(str[--i]);
 			free(str);
 			return (NULL);
 		}

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 14:39:30 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 10:00:27 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,6 @@ void	execut_builtin(char **args, t_env **env)
 		g_exit = my_unset(args, env);
 	else if (ft_strcmp(args[0], "export") == 0)
 		g_exit = my_export(args, env);
-
 }
 
 // int main ()

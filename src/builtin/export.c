@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 09:13:19 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 09:54:34 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 11:54:44 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,28 +127,10 @@ int	my_export(char **args, t_env **env)
 			continue ;
 		}
 		if (!is_valid_env_var_name(args[i]))
-                had_error = env_error_print(args[i], 1);
+			had_error = env_error_print(args[i], 1);
 		else
 			var_handeler(env, args[i]);
 		i++;
 	}
 	return (had_error);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

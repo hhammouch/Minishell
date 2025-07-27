@@ -6,19 +6,19 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 14:28:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/25 16:33:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
 
-
 static void	expand_variables(t_env *env, char *line, int fd)
 {
 	char	*var_value;
 	char	*var_name;
+	int		i;
+	int		start;
 
-	int	i, (start);
 	i = 0;
 	while (line[i])
 	{

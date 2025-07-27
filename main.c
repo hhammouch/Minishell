@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 10:11:06 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:30:00 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,28 +18,30 @@ void	process_input(char *input, t_cmd **cmds, t_env **env)
 {
 	char	**envi;
 	t_fd	fd;
-	t_cmd	*cur;
-	//int		pip;
- 
+
 	fds_init(&fd);
 	envi = env_to_str(*env);
+	if (!envi)
+	{
+		free(input);
+		return ;
+	}
 	if (*input)
 		add_history(input);
-	*cmds = parce(input, env); //pars
+	*cmds = parce(input, env);
 	if (!*cmds)
 	{
 		free(input);
-		free_2d_array(envi);
+		free_env_array(envi);
 		return ;
 	}
-	cur = *cmds;
 	execut(cmds, env, envi, &fd);
 	free_command_list(cmds);
 	free(input);
-	free_2d_array(envi);
+	free_env_array(envi);
 }
 
-int main(int argc, char **argv, char **envi)
+int	main(int argc, char **argv, char **envi)
 {
 	char	*input;
 	t_env	*env;

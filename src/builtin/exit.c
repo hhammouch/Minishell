@@ -6,11 +6,36 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 12:46:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 10:19:34 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
+
+static long long	ft_atoll(const char *str)
+{
+    long long	result;
+    int			sign;
+    int			i;
+
+    result = 0;
+    sign = 1;
+    i = 0;
+    while (str[i] && (str[i] == ' ' || str[i] == '\t'))
+        i++;
+    if (str[i] == '-' || str[i] == '+')
+    {
+        if (str[i] == '-')
+            sign = -1;
+        i++;
+    }
+    while (str[i] && ft_isdigit(str[i]))
+    {
+        result = result * 10 + (str[i] - '0');
+        i++;
+    }
+    return (result * sign);
+}
 
 int	is_long_long(char *str, int sign, int start_idx)
 {
@@ -41,7 +66,7 @@ int	is_min_max_long_long(char *str)
 {
 	int	digit_count;
 
-	int	strat_idx, (i), (sign);
+	int (strat_idx), (i), (sign);
 	i = 0;
 	digit_count = 0;
 	sign = 1;
@@ -104,7 +129,7 @@ void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 {
 	long long	exit_code;
 
-	exit_code = 0;
+	exit_code = g_exit;
 	ft_putendl_fd("exit", 2);
 	if (args_count(args) > 1)
 	{
@@ -121,10 +146,13 @@ void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 		if (args_count(args) > 2)
 			return (g_exit = 1,
 				ft_putendl_fd("minishell: exit: too many arguments", 2));
-		exit_code = ft_atoi(args[1]);
+		exit_code = ft_atoll(args[1]);
+		exit_code = exit_code % 256;
+        if (exit_code < 0)
+            exit_code += 256;
 	}
 	free_command_list(cmds);
 	free_env(env);
 	fds_close(fd);
-	exit(exit_code);
+	exit((int)exit_code);
 }

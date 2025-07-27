@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 21:37:15 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/25 13:12:09 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static int	incmd_execut(t_fd *fd, t_cmd *cmds, t_env **env, char **envi)
 		return (fds_close(fd), 1);
 	}
 	if (cmds->pid == 0)
-		child_process(cmds, fd, env, envi); 
+		child_process(cmds, fd, env, envi);
 	else
 	{
 		if (fd->pipfd[1] >= 0)
@@ -111,7 +111,7 @@ int	cmd_handler(t_cmd *current, t_env **env, int *prv_pip, t_fd *fd)
 	g_exit = open_redir(current, fd);
 	if (!current->args)
 		fds_close(fd);
-	return(0);
+	return (0);
 }
 
 void	execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd)

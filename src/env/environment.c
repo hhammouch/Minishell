@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 13:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 09:52:33 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/26 12:01:24 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ void	push_env(t_env **head, char *value)
 		tmp->next = node;
 	}
 }
-
 
 void	print_value(char *var_name, char *var_value)
 {
