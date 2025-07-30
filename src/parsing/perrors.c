@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 09:31:29 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:32 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 14:06:57 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,10 +94,26 @@ static int	handle_single_redirect(char *input, int *i)
 int	redirect_errors(char *input)
 {
 	int	i;
+	int in_quote;
+	char quote_char;
 
 	i = 0;
+	quote_char = 0;
+	in_quote = 0;
 	while (input[i])
 	{
+		if ((input[i] == '\'' || input[i] == '"') && !in_quote)
+		{
+			in_quote = 1;
+			quote_char = input[i];
+			i++;
+			while (input[i] && input[i] != quote_char)
+				i++;
+			if (input[i] == quote_char)
+				i++;
+			in_quote = 0;
+			continue;
+		}
 		if (check_unsupported_syntax(input))
 			return (g_exit = 127,
 				ft_putendl_fd("syntax error near unexpected ", 2), 1);
