@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 13:24:52 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 14:19:46 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,9 +66,7 @@ typedef enum e_tk_type
 	TOKEN_REDIR_OUT,
 	TOKEN_REDIR_IN,
 	TOKEN_REDIR_APPEND,
-	TOKEN_HEREDOC,
-	TOKEN_OR,
-	TOKEN_AND
+	TOKEN_HEREDOC
 }					t_tk_type;
 
 typedef struct s_token

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 17:12:14 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 10:08:40 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 14:19:46 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,7 @@
 
 t_tk_type	get_token_type(char *line, int *i)
 {
-	if (line[*i] == '&' && line[*i + 1] == '&')
-		return ((*i) += 2, TOKEN_AND);
-	else if (line[*i] == '|' && line[*i + 1] == '|')
-		return ((*i) += 2, TOKEN_OR);
-	else if (line[*i] == '<' && line[*i + 1] == '<')
+	if (line[*i] == '<' && line[*i + 1] == '<')
 		return ((*i) += 2, TOKEN_HEREDOC);
 	else if (line[*i] == '>' && line[*i + 1] == '>')
 		return ((*i) += 2, TOKEN_REDIR_APPEND);
@@ -85,9 +81,7 @@ char	**ft_lockstr(char **arr, char *new_str)
 
 int	is_special_char(char *line, int i)
 {
-	return ((line[i] == '&' && line[i + 1] == '&')
-		|| (line[i] == '|' && line[i + 1] == '|')
-		|| (line[i] == '>' && line[i + 1] == '>')
+	return ((line[i] == '>' && line[i + 1] == '>')
 		|| (line[i] == '<' && line[i + 1] == '<')
 		|| line[i] == '>' || line[i] == '|' || line[i] == '<');
 }
