@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 13:10:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:30:00 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 12:58:09 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,9 @@ void	wait_children(t_cmd *cmds)
 			else if (WIFSIGNALED(status))
 			{
 				g_exit = WTERMSIG(status) + 128;
-				if (g_exit == 131)
+				if (g_exit == 130)
+					ft_putchar_fd('\n', 1);
+				else if (g_exit == 130)
 					ft_putendl_fd("Quit: 3", 2);
 			}
 		}
