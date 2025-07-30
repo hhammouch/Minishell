@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 09:31:29 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 14:19:46 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 14:44:13 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,6 @@ int	check_unsupported_syntax(char *input)
 	i = 0;
 	while (input[i])
 	{
-		if (input[i] == '|' && input[i + 1] == '|')
-			return (1);
-		if (input[i] == '&' && input[i + 1] == '&')
-			return (1);
 		if (input[i] == '"' || input[i] == '\'')
 		{
 			if (quote == 0)
@@ -32,8 +28,15 @@ int	check_unsupported_syntax(char *input)
 			else if (quote == input[i])
 				quote = 0;
 		}
-		else if (input[i] == ';' && quote == 0)
-			return (1);
+		else if (quote == 0)
+		{
+			if (input[i] == '|' && input[i + 1] == '|')
+				return (1);
+			if (input[i] == '&' && input[i + 1] == '&')
+				return (1);
+			if (input[i] == ';')
+				return (1);
+		}
 		i++;
 	}
 	return (0);

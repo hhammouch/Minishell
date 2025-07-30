@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 12:46:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 14:35:57 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 			free_command_list(cmds);
 			free_env(env);
 			fds_close(fd);
-			exit(255);
+			exit(2);
 		}
 		if (args_count(args) > 2)
 			return (g_exit = 1,
