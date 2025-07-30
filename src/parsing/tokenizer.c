@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 17:22:58 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 12:15:02 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 13:23:39 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,9 @@ static void	handle_quotes(char *input, int *i, t_env **env, char **value)
 void	word_process(char *input, int *i, t_env **env, char **value)
 {
 	char	*home;
+	//char	*expanded;
 
+	//expanded = NULL;
 	dollar_skip(input, i);
 	if (input[*i] == '"' || input[*i] == '\'')
 		handle_quotes(input, i, env, value);
@@ -77,6 +79,7 @@ void	word_process(char *input, int *i, t_env **env, char **value)
 	else if (input[*i] == '$' && (ft_isalnum(input[*i + 1])
 			|| input[*i + 1] == '_' || input[*i + 1] == '?'))
 		env_expand(input, i, env, value);
+
 	else if (input[*i] == '~' && (input[*i + 1] == '/' || !input[*i + 1]
 			|| input[*i + 1] == ' ') && (*i == 0 || input[*i - 1] == ' '))
 	{
@@ -94,6 +97,8 @@ void	token_process(t_token **type, char *input, int *i, t_env **env)
 	t_tk_type	tmp;
 	char		*value;
 	int			has_quotes;
+	char		**words;
+	int			w;
 
 	has_quotes = 0;
 	if (is_special_char(input, *i))
@@ -112,7 +117,22 @@ void	token_process(t_token **type, char *input, int *i, t_env **env)
 			word_process (input, i, env, &value);
 		}
 		if ((value && *value) || has_quotes)
-			push_back(value, type, tmp);
+		{
+			if (has_quotes)
+				push_back(value, type, tmp);
+			else
+			{
+				words = ft_split(value, ' ');
+				w = 0;
+				while (words && words[w])
+				{
+					push_back(ft_strdup(words[w]), type, tmp);
+					w++;
+				}
+				free_2d_array(words);
+				free (value);
+			}
+		}
 		else
 			free(value);
 	}

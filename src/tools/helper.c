@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 10:22:31 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/16 12:15:51 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/30 13:24:58 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,22 +21,9 @@ void	dollar_skip(char *input, int *i)
 
 char	*env_trim(char *s1)
 {
-	char	*value;
-	int		start;
-	int		i;
-
 	if (ft_strlen(s1) == 0)
 		return (ft_strdup(""));
-	i = 0;
-	while (s1[i] && (s1[i] == ' ' || s1[i] == '\t' || s1[i] == '\r'))
-		i++;
-	start = i;
-	while (s1[i] && !(s1[i] == ' ' || s1[i] == '\t' || s1[i] == '\r'))
-		i++;
-	value = ft_substr(s1, start, i - start);
-	if (!value)
-		return (ft_strdup(""));
-	return (value);
+	return (ft_strdup(s1));
 }
 
 void	env_var_process(char *input, int *i, t_env **env, char **result)
