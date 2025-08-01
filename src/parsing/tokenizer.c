@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 17:22:58 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 13:23:39 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/01 10:18:17 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,21 +53,16 @@ static void	char_handle(char c, char **value)
 
 static void	handle_quotes(char *input, int *i, t_env **env, char **value)
 {
-	char	*quote;
 	char	*tmp;
 
-	quote = &input[*i];
-	tmp = quotes_handler(input, i, env, *quote);
-	if (tmp)
-		*value = alloc_result(*value, tmp);
+	tmp = quotes_handler(input, i, env, input[*i]);
+	*value = alloc_result(*value, tmp);
 }
 
 void	word_process(char *input, int *i, t_env **env, char **value)
 {
 	char	*home;
-	//char	*expanded;
 
-	//expanded = NULL;
 	dollar_skip(input, i);
 	if (input[*i] == '"' || input[*i] == '\'')
 		handle_quotes(input, i, env, value);
@@ -119,7 +114,24 @@ void	token_process(t_token **type, char *input, int *i, t_env **env)
 		if ((value && *value) || has_quotes)
 		{
 			if (has_quotes)
-				push_back(value, type, tmp);
+			{
+				t_token *last = *type;
+				if (last)
+				{
+					while (last->next)
+						last = last->next;
+					if (last->type == TOKEN_HEREDOC)
+					{
+						char *marked_value = ft_strjoin("__QUOTED__", value);
+						push_back(marked_value, type, tmp);
+						free(value);
+					}
+					else
+						push_back(value, type, tmp);
+				}
+				else
+					push_back(value, type, tmp);
+			}
 			else
 			{
 				words = ft_split(value, ' ');

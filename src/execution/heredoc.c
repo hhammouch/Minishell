@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 14:28:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/07/31 18:57:26 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,18 +69,32 @@ void	heredoc_handeler(char *limiter, t_env *env, int fd)
 {
 	char	*line;
 	char	*new_line;
+	char	*clean_limiter;
+	int		is_quoted;
 
 	signal(SIGINT, heredoc_signal);
-	new_line = ft_strjoin(limiter, "\n");
+	is_quoted = 0;
+	clean_limiter = limiter;
+	if (ft_strnstr(limiter, "__QUOTED__", 10))
+	{
+		is_quoted = 1;
+		clean_limiter = limiter + 10;  // Skip "__QUOTED__" prefix
+	}
+	new_line = ft_strjoin(clean_limiter, "\n");
 	if (!new_line)
 		return ;
 	while (1)
 	{
 		ft_putstr_fd("> ", 1);
 		line = get_next_line(0);
-		if (!line || ft_strcmp(line, new_line) == 0)
+		if (!line)
+		{
+			ft_putstr_fd("\n", 1);
 			break ;
-		if (var_in_line(new_line, line))
+		}
+		if (ft_strcmp(line, new_line) == 0)
+			break ;
+		if (!is_quoted && var_in_line(new_line, line))
 			expand_variables(env, line, fd);
 		else
 			ft_putstr_fd(line, fd);

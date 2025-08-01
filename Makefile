@@ -1,5 +1,5 @@
 NAME        = minishell
-FLAGS       = -Wall -Wextra -Werror -g 
+FLAGS       = -Wall -Wextra -Werror -g -fsanitize=address -fno-omit-frame-pointer
 LR			= -lreadline
 SRC         = main.c src/env/shlvl_env.c \
 				src/env/environment.c src/env/env_utils.c src/tools/error_handling.c src/parsing/ambiguous.c \
