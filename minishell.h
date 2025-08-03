@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 14:19:46 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/03 09:28:20 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,5 +154,15 @@ void				free_env(t_env **env);
 void				free_env_array(char **env_arr);
 char				*get_env_value(t_env *env, const char *key);
 char				*get_var_name(char *var);
+void				handle_word_token(t_token **type, char *value, int has_quotes);
+void				handle_quoted_token(t_token **type, char *value);
+void				skip_quotes(char *input, int *i);
+
+char				*process_limiter(char *limiter, int *is_quoted);
+int					check_var_expand(char *line, int is_quoted);
+void				write_heredoc_line(char *line, t_env *env, int is_quoted, int fd);
+void				heredoc_cleanup(char *line, char *new_line, int fd);
+int					var_in_line(char *limiter, char *line);
+void				expand_variables(t_env *env, char *line, int fd);
 
 #endif

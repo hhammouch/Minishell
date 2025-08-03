@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 17:22:58 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/01 10:18:17 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/03 09:59:37 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,6 @@ void	word_process(char *input, int *i, t_env **env, char **value)
 	else if (input[*i] == '$' && (ft_isalnum(input[*i + 1])
 			|| input[*i + 1] == '_' || input[*i + 1] == '?'))
 		env_expand(input, i, env, value);
-
 	else if (input[*i] == '~' && (input[*i + 1] == '/' || !input[*i + 1]
 			|| input[*i + 1] == ' ') && (*i == 0 || input[*i - 1] == ' '))
 	{
@@ -90,11 +89,14 @@ void	word_process(char *input, int *i, t_env **env, char **value)
 void	token_process(t_token **type, char *input, int *i, t_env **env)
 {
 	t_tk_type	tmp;
+	t_token		*last;
 	char		*value;
-	int			has_quotes;
 	char		**words;
+	char 		*marked_value;
+	int			has_quotes;
 	int			w;
 
+	last = *type;
 	has_quotes = 0;
 	if (is_special_char(input, *i))
 	{
@@ -115,14 +117,13 @@ void	token_process(t_token **type, char *input, int *i, t_env **env)
 		{
 			if (has_quotes)
 			{
-				t_token *last = *type;
 				if (last)
 				{
 					while (last->next)
 						last = last->next;
 					if (last->type == TOKEN_HEREDOC)
 					{
-						char *marked_value = ft_strjoin("__QUOTED__", value);
+						marked_value = ft_strjoin("__QUOTED__", value);
 						push_back(marked_value, type, tmp);
 						free(value);
 					}

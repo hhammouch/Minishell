@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 16:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 10:02:45 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/01 17:57:53 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,17 @@
 
 void	free_env_array(char **env_arr)
 {
-    int	i;
+	int	i;
 
-    if (!env_arr)
-        return ;
-    i = 0;
-    while (env_arr[i])
-    {
-        free(env_arr[i]);
-        i++;
-    }
-    free(env_arr);
+	if (!env_arr)
+		return ;
+	i = 0;
+	while (env_arr[i])
+	{
+		free(env_arr[i]);
+		i++;
+	}
+	free(env_arr);
 }
 
 void	default_env_init(t_env **env)

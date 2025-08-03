@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 12:30:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:30:00 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/01 15:06:39 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ static void	signals_handler(int sig)
 	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
-
 }
 
 void	signals_setup(void)

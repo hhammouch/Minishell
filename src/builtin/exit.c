@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 12:46:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 14:35:57 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/01 18:43:30 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,27 @@
 
 static long long	ft_atoll(const char *str)
 {
-    long long	result;
-    int			sign;
-    int			i;
+	long long	result;
+	int			sign;
+	int			i;
 
-    result = 0;
-    sign = 1;
-    i = 0;
-    while (str[i] && (str[i] == ' ' || str[i] == '\t'))
-        i++;
-    if (str[i] == '-' || str[i] == '+')
-    {
-        if (str[i] == '-')
-            sign = -1;
-        i++;
-    }
-    while (str[i] && ft_isdigit(str[i]))
-    {
-        result = result * 10 + (str[i] - '0');
-        i++;
-    }
-    return (result * sign);
+	result = 0;
+	sign = 1;
+	i = 0;
+	while (str[i] && (str[i] == ' ' || str[i] == '\t'))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (str[i] && ft_isdigit(str[i]))
+	{
+		result = result * 10 + (str[i] - '0');
+		i++;
+	}
+	return (result * sign);
 }
 
 int	is_long_long(char *str, int sign, int start_idx)
@@ -148,8 +148,8 @@ void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 				ft_putendl_fd("minishell: exit: too many arguments", 2));
 		exit_code = ft_atoll(args[1]);
 		exit_code = exit_code % 256;
-        if (exit_code < 0)
-            exit_code += 256;
+	if (exit_code < 0)
+		exit_code += 256;
 	}
 	free_command_list(cmds);
 	free_env(env);

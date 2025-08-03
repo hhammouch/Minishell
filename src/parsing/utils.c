@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 17:12:14 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 14:19:46 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/01 15:18:38 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,10 +55,7 @@ char	**ft_lockstr(char **arr, char *new_str)
 			return (NULL);
 		new_arr[0] = ft_strdup(new_str);
 		if (!new_arr[0])
-        {
-            free(new_arr);
-            return (NULL);
-        }
+			return (free(new_arr), NULL);
 		new_arr[1] = NULL;
 		return (new_arr);
 	}
@@ -70,13 +67,8 @@ char	**ft_lockstr(char **arr, char *new_str)
 	ft_memcpy(new_arr, arr, i * sizeof(char *));
 	new_arr[i] = ft_strdup(new_str);
 	if (!new_arr[i])
-	{
-		free(new_arr);
-		return (NULL);
-	}
-	new_arr[i + 1] = NULL;
-	free(arr);
-	return (new_arr);
+		return (free(new_arr), NULL);
+	return (new_arr[i + 1] = NULL, free(arr), new_arr);
 }
 
 int	is_special_char(char *line, int i)
