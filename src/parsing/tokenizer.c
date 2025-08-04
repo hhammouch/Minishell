@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 17:22:58 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/03 09:59:37 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/04 09:36:49 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,64 +89,12 @@ void	word_process(char *input, int *i, t_env **env, char **value)
 void	token_process(t_token **type, char *input, int *i, t_env **env)
 {
 	t_tk_type	tmp;
-	t_token		*last;
-	char		*value;
-	char		**words;
-	char 		*marked_value;
-	int			has_quotes;
-	int			w;
 
-	last = *type;
-	has_quotes = 0;
 	if (is_special_char(input, *i))
 	{
 		tmp = get_token_type(input, i);
 		push_back(ft_strdup(""), type, tmp);
 	}
 	else
-	{
-		tmp = TOKEN_WORD;
-		value = ft_strdup("");
-		while (input[*i] && input[*i] != ' ' && !is_special_char(input, *i))
-		{
-			if (input[*i] == '\'' || input[*i] == '\"')
-				has_quotes = 1;
-			word_process (input, i, env, &value);
-		}
-		if ((value && *value) || has_quotes)
-		{
-			if (has_quotes)
-			{
-				if (last)
-				{
-					while (last->next)
-						last = last->next;
-					if (last->type == TOKEN_HEREDOC)
-					{
-						marked_value = ft_strjoin("__QUOTED__", value);
-						push_back(marked_value, type, tmp);
-						free(value);
-					}
-					else
-						push_back(value, type, tmp);
-				}
-				else
-					push_back(value, type, tmp);
-			}
-			else
-			{
-				words = ft_split(value, ' ');
-				w = 0;
-				while (words && words[w])
-				{
-					push_back(ft_strdup(words[w]), type, tmp);
-					w++;
-				}
-				free_2d_array(words);
-				free (value);
-			}
-		}
-		else
-			free(value);
-	}
+		process_word_token(type, input, i, env);
 }

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 09:31:29 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/03 09:19:53 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/04 09:01:53 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,32 +94,33 @@ static int	handle_single_redirect(char *input, int *i)
 	return (0);
 }
 
-int	redirect_errors(char *input)
+static void	skip_quoted_section(char *input, int *i)
 {
-	int		i;
-	int		in_quote;
 	char	quote_char;
 
+	quote_char = input[*i];
+	(*i)++;
+	while (input[*i] && input[*i] != quote_char)
+		(*i)++;
+	if (input[*i] == quote_char)
+		(*i)++;
+}
+
+int	redirect_errors(char *input)
+{
+	int	i;
+
 	i = 0;
-	quote_char = 0;
-	in_quote = 0;
+	if (check_unsupported_syntax(input))
+		return (g_exit = 127,
+			ft_putendl_fd("syntax error near unexpected ", 2), 1);
 	while (input[i])
 	{
-		if ((input[i] == '\'' || input[i] == '"') && !in_quote)
+		if (input[i] == '\'' || input[i] == '"')
 		{
-			in_quote = 1;
-			quote_char = input[i];
-			i++;
-			while (input[i] && input[i] != quote_char)
-				i++;
-			if (input[i] == quote_char)
-				i++;
-			in_quote = 0;
+			skip_quoted_section(input, &i);
 			continue ;
 		}
-		if (check_unsupported_syntax(input))
-			return (g_exit = 127,
-				ft_putendl_fd("syntax error near unexpected ", 2), 1);
 		if ((input[i] == '>' && input[i + 1] != '>') || (input[i] == '<'
 				&& input[i + 1] != '<'))
 		{

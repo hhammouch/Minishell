@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 14:39:30 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/03 17:10:42 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,32 @@ void	execut_builtin(char **args, t_env **env)
 		g_exit = my_unset(args, env);
 	else if (ft_strcmp(args[0], "export") == 0)
 		g_exit = my_export(args, env);
+}
+
+int	set_oldpwd_value(t_env *env, char *current_pwd)
+{
+	char	*oldpwd;
+
+	oldpwd = ft_strjoin("OLDPWD=", current_pwd);
+	if (!oldpwd)
+		return (1);
+	free(env->value);
+	env->value = oldpwd;
+	return (0);
+}
+
+void	print_cd_error(char *path)
+{
+	ft_putstr_fd("minishell: cd ", 2);
+	ft_putstr_fd(path, 2);
+	if (errno == ENAMETOOLONG)
+		ft_putendl_fd(": File name too long", 2);
+	else if (errno == ENOTDIR)
+		ft_putendl_fd(": Not a directory", 2);
+	else if (errno == EACCES)
+		ft_putendl_fd(": Permission denied", 2);
+	else
+		ft_putendl_fd(": No such file or directory", 2);
 }
 
 // int main ()

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/03 09:28:20 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/04 09:07:19 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,6 @@ typedef struct s_token
 	struct s_token	*prev;
 }					t_token;
 
-void				signal_handle(void);
 int					ft_envinit(t_env **env, char **envi);
 void				push_env(t_env **head, char *value);
 void				ft_shell_lvl(t_env **env);
@@ -112,11 +111,26 @@ t_cmd				*command_init(void);
 char				**ft_lockstr(char **arr, char *new_str);
 void				cmd_push_back(t_cmd **head, t_cmd *node);
 void				env_expand(char *input, int *i, t_env **env, char **result);
+void				handle_quoted_value(t_token **type, char *value,
+						t_token *last);
+void				handle_word_splitting(t_token **type, char *value);
+void				process_word_token(t_token **type, char *input, int *i,
+						t_env **env);
 
 // execution
 void				execut(t_cmd **cmds, t_env **env, char **envi, t_fd *fd);
 int					is_builtin(char *cmd);
 void				execut_builtin(char **args, t_env **env);
+int					set_oldpwd_value(t_env *env, char *current_pwd);
+void				print_cd_error(char *path);
+int					handle_exit_args(char **args, t_cmd **cmds, t_env **env,
+						t_fd *fd);
+void				cleanup_and_exit(t_cmd **cmds, t_env **env, t_fd *fd,
+						int code);
+int					handle_exit_args(char **args, t_cmd **cmds, t_env **env,
+						t_fd *fd);
+int					args_count(char **args);
+int					is_min_max_long_long(char *str);
 
 int					stdout_dup(t_fd *fd, int newfd);
 int					stdin_dup(t_fd *fd, int newfd);
@@ -154,13 +168,15 @@ void				free_env(t_env **env);
 void				free_env_array(char **env_arr);
 char				*get_env_value(t_env *env, const char *key);
 char				*get_var_name(char *var);
-void				handle_word_token(t_token **type, char *value, int has_quotes);
+void				handle_word_token(t_token **type, char *value,
+						int has_quotes);
 void				handle_quoted_token(t_token **type, char *value);
 void				skip_quotes(char *input, int *i);
 
 char				*process_limiter(char *limiter, int *is_quoted);
 int					check_var_expand(char *line, int is_quoted);
-void				write_heredoc_line(char *line, t_env *env, int is_quoted, int fd);
+void				write_heredoc_line(char *line, t_env *env, int is_quoted,
+						int fd);
 void				heredoc_cleanup(char *line, char *new_line, int fd);
 int					var_in_line(char *limiter, char *line);
 void				expand_variables(t_env *env, char *line, int fd);

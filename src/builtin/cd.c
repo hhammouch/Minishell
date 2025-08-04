@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 17:44:31 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/30 14:28:59 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/04 09:01:53 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,15 +58,7 @@ int	update_oldpwd(t_env *env)
 		if (!var_name)
 			return (1);
 		if (ft_strcmp("OLDPWD", var_name) == 0)
-		{
-			oldpwd = ft_strjoin("OLDPWD=", current_pwd);
-			free(var_name);
-			if (!oldpwd)
-				return (1);
-			free(env->value);
-			env->value = oldpwd;
-			return (0);
-		}
+			return (free(var_name), set_oldpwd_value(env, current_pwd));
 		free(var_name);
 		env = env->next;
 	}
@@ -74,8 +66,7 @@ int	update_oldpwd(t_env *env)
 	if (!oldpwd)
 		return (1);
 	push_env(&start_env, oldpwd);
-	free(oldpwd);
-	return (0);
+	return (free(oldpwd), 0);
 }
 
 int	home_cd(t_env *env)
@@ -133,15 +124,6 @@ int	my_cd(char **args, t_env **env)
 	update_oldpwd(*env);
 	if (chdir(args[1]) == 0)
 		return (update_pwd(*env));
-	ft_putstr_fd("minishell: cd ", 2);
-	ft_putstr_fd(args[1], 2);
-	if (errno == ENAMETOOLONG)
-		ft_putendl_fd(": File name too long", 2);
-	else if (errno == ENOTDIR)
-		ft_putendl_fd(": Not a directory", 2);
-	else if (errno == EACCES)
-		ft_putendl_fd(": Permission denied", 2);
-	else
-		ft_putendl_fd(": No such file or directory", 2);
+	print_cd_error(args[1]);
 	return (1);
 }

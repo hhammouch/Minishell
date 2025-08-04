@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 12:46:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/01 18:43:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/04 09:01:53 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,10 @@ static long long	ft_atoll(const char *str)
 
 int	is_long_long(char *str, int sign, int start_idx)
 {
+	int			i;
 	const char	*max_positive;
 	const char	*max_negative;
 	const char	*max_value;
-	int			i;
 
 	i = 0;
 	max_positive = "9223372036854775807";
@@ -115,16 +115,6 @@ int	is_digit(char *str)
 	return (str[i] == '\0');
 }
 
-int	args_count(char **args)
-{
-	int	count;
-
-	count = 0;
-	while (args[count])
-		count++;
-	return (count);
-}
-
 void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 {
 	long long	exit_code;
@@ -133,26 +123,12 @@ void	my_exit(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 	ft_putendl_fd("exit", 2);
 	if (args_count(args) > 1)
 	{
-		if (!is_digit(args[1]))
-		{
-			ft_putstr_fd("minishell: exit: ", 2);
-			ft_putstr_fd(args[1], 2);
-			ft_putendl_fd(": numeric argument required", 2);
-			free_command_list(cmds);
-			free_env(env);
-			fds_close(fd);
-			exit(2);
-		}
-		if (args_count(args) > 2)
-			return (g_exit = 1,
-				ft_putendl_fd("minishell: exit: too many arguments", 2));
+		if (handle_exit_args(args, cmds, env, fd))
+			return ;
 		exit_code = ft_atoll(args[1]);
 		exit_code = exit_code % 256;
-	if (exit_code < 0)
-		exit_code += 256;
+		if (exit_code < 0)
+			exit_code += 256;
 	}
-	free_command_list(cmds);
-	free_env(env);
-	fds_close(fd);
-	exit((int)exit_code);
+	cleanup_and_exit(cmds, env, fd, (int)exit_code);
 }
