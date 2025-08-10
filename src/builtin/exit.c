@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 12:46:25 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/04 09:01:53 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/10 17:52:41 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ int	is_min_max_long_long(char *str)
 	}
 	if (digit_count < 19)
 		return (0);
-	if (digit_count < 19)
+	if (digit_count > 19)
 		return (1);
 	return (is_long_long(str, sign, strat_idx));
 }

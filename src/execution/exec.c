@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 21:37:15 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/09 19:37:07 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,8 @@ int	cmd_handler(t_cmd *current, t_env **env, int *prv_pip, t_fd *fd)
 		}
 		signals_setup();
 	}
-	g_exit = open_redir(current, fd);
+	if (open_redir(current, fd) != 0)
+		return (1);
 	if (!current->args)
 		fds_close(fd);
 	return (0);
