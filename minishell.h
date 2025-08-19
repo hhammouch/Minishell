@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/06 15:14:50 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/19 17:35:27 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,7 @@ int					handle_exit_args(char **args, t_cmd **cmds, t_env **env,
 						t_fd *fd);
 int					args_count(char **args);
 int					is_min_max_long_long(char *str);
+int					update_env_var(char *var, t_env *env, char *env_var_name);
 
 int					stdout_dup(t_fd *fd, int newfd);
 int					stdin_dup(t_fd *fd, int newfd);
@@ -180,5 +181,7 @@ void				write_heredoc_line(char *line, t_env *env, int is_quoted,
 void				heredoc_cleanup(char *line, char *new_line, int fd);
 int					var_in_line(char *limiter, char *line);
 void				expand_variables(t_env *env, char *line, int fd);
+void				remove_env_var(char *var, t_env **env);
+char				*get_var(char *var);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 09:13:19 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 11:54:44 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/19 17:16:16 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ char	*get_var(char *var)
 int	is_var_in_env(char *var, t_env *env, char *var_name)
 {
 	char	*env_var_name;
-	char	*new_var;
 
 	if (!var_name)
 		return (0);
@@ -52,15 +51,7 @@ int	is_var_in_env(char *var, t_env *env, char *var_name)
 	{
 		env_var_name = get_var_name(env->value);
 		if (env_var_name && !ft_strcmp(var_name, env_var_name))
-		{
-			if (ft_strchr(var, '+'))
-				return (append_env_value(env, var), free(env_var_name), 1);
-			free(env->value);
-			new_var = get_var(var);
-			if (new_var)
-				env->value = new_var;
-			return (free(env_var_name), 1);
-		}
+			return (update_env_var(var, env, env_var_name));
 		if (env_var_name)
 			free(env_var_name);
 		env = env->next;

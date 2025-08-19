@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/03 17:23:32 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/09 19:21:01 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/19 17:16:16 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,4 +67,20 @@ int	handle_exit_args(char **args, t_cmd **cmds, t_env **env, t_fd *fd)
 		return (g_exit = 1,
 			ft_putendl_fd("minishell: exit: too many arguments", 2), 1);
 	return (0);
+}
+
+int	update_env_var(char *var, t_env *env, char *env_var_name)
+{
+	char	*new_var;
+
+	if (ft_strchr(var, '+'))
+		return (append_env_value(env, var), free(env_var_name), 1);
+	if (ft_strchr(var, '='))
+	{
+		free(env->value);
+		new_var = get_var(var);
+		if (new_var)
+			env->value = new_var;
+	}
+	return (free(env_var_name), 1);
 }
