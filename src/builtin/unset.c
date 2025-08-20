@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 21:32:07 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:30 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/20 10:40:06 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	is_valid_var(char *var)
 		return (0);
 	if (var[0] == '-' && var[1] == '-')
 		return (0);
-	if (!ft_isalpha(var[0]) && var[0] != '-')
+	if (!ft_isalpha(var[0]) && var[0] != '_')
 		return (0);
 	i = 1;
 	while (var[i])
@@ -82,7 +82,7 @@ int	my_unset(char **args, t_env **env)
 
 	if (!args[1])
 		return (0);
-	i = 0;
+	i = 1;
 	while (args[i])
 	{
 		if (args[i][0] == '-' && (args[i][1] == '-' || ft_isalpha(args[i][1])))
