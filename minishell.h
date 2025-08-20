@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/19 17:35:27 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/20 11:55:39 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -183,5 +183,7 @@ int					var_in_line(char *limiter, char *line);
 void				expand_variables(t_env *env, char *line, int fd);
 void				remove_env_var(char *var, t_env **env);
 char				*get_var(char *var);
+void				skip_quoted_section(char *input, int *i);
+int					check_consecutive_redirects(char *input);
 
 #endif

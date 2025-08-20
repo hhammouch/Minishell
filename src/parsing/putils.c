@@ -6,7 +6,7 @@
 /*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 15:46:11 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/01 16:02:43 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/20 11:56:46 by hhammouc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,4 +61,33 @@ void	skip_quotes(char *input, int *i)
 		(*i)++;
 	if (input[*i] == quote_char)
 		(*i)++;
+}
+
+int	check_consecutive_redirects(char *input)
+{
+	int	i;
+
+	i = 0;
+	while (input[i])
+	{
+		if (input[i] == '\'' || input[i] == '"')
+		{
+			skip_quoted_section(input, &i);
+			continue ;
+		}
+		if (input[i] == '>' && input[i + 1] == '>' && input[i + 2] == '>')
+			return (g_exit = 2,
+				ft_putendl_fd("syntax error near unexpected token `>'", 2), 1);
+		if (input[i] == '>' && input[i + 1] == '>' && input[i + 2] == '<')
+			return (g_exit = 2,
+				ft_putendl_fd("syntax error near unexpected token `<'", 2), 1);
+		if (input[i] == '<' && input[i + 1] == '<' && input[i + 2] == '>')
+			return (g_exit = 2,
+				ft_putendl_fd("syntax error near unexpected token `>'", 2), 1);
+		if (input[i] == '<' && input[i + 1] == '<' && input[i + 2] == '<')
+			return (g_exit = 2,
+				ft_putendl_fd("syntax error near unexpected token `<'", 2), 1);
+		i++;
+	}
+	return (0);
 }
