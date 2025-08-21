@@ -3,25 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   signals.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 12:30:39 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/01 15:06:39 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/21 14:50:26 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../minishell.h"
-
-void	reset_terminal(void)
-{
-	struct termios	term;
-
-	memset(&term, 0, sizeof(term));
-	if (tcgetattr(STDIN_FILENO, &term) == -1)
-		return ;
-	term.c_lflag |= ECHOCTL;
-	tcsetattr(STDIN_FILENO, TCSANOW, &term);
-}
 
 static void	signals_handler(int sig)
 {
@@ -35,13 +24,6 @@ static void	signals_handler(int sig)
 
 void	signals_setup(void)
 {
-	struct termios	term;
-
-	ft_memset(&term, 0, sizeof(term));
-	if (tcgetattr(STDIN_FILENO, &term) == -1)
-		return ;
-	term.c_lflag &= ~ECHOCTL;
-	tcsetattr(STDIN_FILENO, TCSANOW, &term);
 	signal(SIGINT, signals_handler);
 	signal(SIGQUIT, SIG_IGN);
 }

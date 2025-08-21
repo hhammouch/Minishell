@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   builtin_utils1.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/03 17:23:32 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/19 17:16:16 by hhammouc         ###   ########.fr       */
+/*   Created: 2025/08/03 17:40:50 by hmtioui           #+#    #+#             */
+/*   Updated: 2025/08/20 17:40:55 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "../../minishell.h"
 

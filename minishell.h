@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/20 11:55:39 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/21 14:50:16 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,7 +157,6 @@ int					my_heredoc(char *limiter, t_env *env);
 int					open_redir(t_cmd *current, t_fd *fd);
 void				wait_children(t_cmd *cmds);
 
-void				reset_terminal(void);
 void				signals_setup(void);
 void				heredoc_signal(int sig);
 void				signals_ignore(void);
