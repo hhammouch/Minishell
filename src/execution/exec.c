@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 21:37:15 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/09 19:37:07 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/21 15:06:06 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ static void	child_process(t_cmd *cmd, t_fd *fd, t_env **env, char **envi)
 	}
 	if (fd->pipfd[0] >= 0)
 		close(fd->pipfd[0]);
-	reset_terminal();
 	execve(cmd->cmd_path, cmd->args, envi);
 	perror("minishell: execve");
 	function_exit(fd, 1);

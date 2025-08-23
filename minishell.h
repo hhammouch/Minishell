@@ -6,7 +6,7 @@
 /*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/02 16:50:41 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/21 14:50:16 by hmtioui          ###   ########.fr       */
+/*   Updated: 2025/08/21 15:06:54 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ typedef struct s_token
 	struct s_token	*prev;
 }					t_token;
 
-int					ft_envinit(t_env **env, char **envi);
+void				ft_envinit(t_env **env, char **envi);
 void				push_env(t_env **head, char *value);
 void				ft_shell_lvl(t_env **env);
 void				default_env_init(t_env **env);

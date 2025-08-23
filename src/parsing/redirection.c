@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:04:17 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/16 17:03:37 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/23 10:55:27 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,10 @@ static void	redirection_process(t_cmd *cmd, t_token *current)
 		if (current->type == TOKEN_REDIR_IN)
 		{
 			if (current->next)
+			{
+				free(cmd->infile);
 				cmd->infile = ft_strdup(current->next->value);
+			}
 		}
 		else if (current->type == TOKEN_REDIR_OUT
 			|| current->type == TOKEN_REDIR_APPEND)

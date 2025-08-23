@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   environment.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 13:50:28 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/26 12:01:24 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/21 15:06:35 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,17 +81,17 @@ int	print_sorted_env(t_env *env)
 	return (0);
 }
 
-int	ft_envinit(t_env **env, char **envi)
+void	ft_envinit(t_env **env, char **envi)
 {
 	int	i;
 
 	i = 0;
 	if (!env || !envi)
-		return (0);
+		return ;
 	*env = NULL;
 	while (envi[i])
 		push_env(env, envi[i++]);
-	return (1);
+	return ;
 }
 
 void	append_env_value(t_env *env, char *var)
