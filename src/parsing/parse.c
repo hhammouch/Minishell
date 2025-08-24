@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:34:42 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/07/27 11:29:32 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/23 11:03:43 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,10 +60,10 @@ static int	check_pipe_errors(char *input)
 			while (input[i] == ' ' || input[i] == '\t' || input[i] == '\r')
 				i++;
 			if (input[i] == '|')
-				return (g_exit = 258,
+				return (g_exit = 2,
 					ft_putendl_fd("syntax error near unexpected token ", 2), 1);
 			if (input[i] == '\0')
-				return (g_exit = 258,
+				return (g_exit = 2,
 					ft_putendl_fd("syntax error near unexpected token ", 2), 1);
 		}
 		i++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   perrors.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hhammouc <hhammouc@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hmtioui <hmtioui@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 09:31:29 by hhammouc          #+#    #+#             */
-/*   Updated: 2025/08/20 11:57:21 by hhammouc         ###   ########.fr       */
+/*   Updated: 2025/08/23 12:55:27 by hmtioui          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,14 +79,6 @@ static int	handle_single_redirect(char *input, int *i)
 	{
 		(*i)++;
 		return (0);
-	}
-	if (access(filename, F_OK) == -1 && (input[*i] == '>'
-			&& input[*i - 1] != '>') && !(input[*i] == '<'
-			&& input[*i - 1] != '<'))
-	{
-		perror(filename);
-		free(filename);
-		return (g_exit = 1, 1);
 	}
 	free(filename);
 	return (0);
